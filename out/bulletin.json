@@ -1,14 +1,14 @@
 {
   "schema": "constellation.bulletin/2",
-  "made": 1797979268,
+  "made": 1797980148,
   "kp": {
     "now": 0.0,
-    "smoothed": 0.7,
+    "smoothed": 0.68,
     "storm": "G0",
     "forecast_max_24h": 3.33
   },
   "song": {
-    "bpm": 88.55,
+    "bpm": 88.42,
     "tonic": "A",
     "mode": "major",
     "round_trip": {
@@ -19,12 +19,12 @@
   },
   "mood": {
     "tier": "Shizuka",
-    "drifted": 89.77,
+    "drifted": 89.85,
     "glyphwake_mood": "happy"
   },
   "provenance": {
     "verified": true,
-    "rmx_sha256": "5d9596e8321cef0b9518d6b3868d16edd63e9986d29fba965fd3876ffa4c88e3",
+    "rmx_sha256": "3f8196f598c45565289d74c1d2c47527d50ae48a1268d872589c333cc5f4050e",
     "targets": [
       "assembly",
       "algol",
@@ -32,11 +32,6 @@
     ]
   },
   "sidecars": {
-    "zombie": true
-  },
-  "city": {
-    "survivors": 313,
-    "population": 500,
-    "ticks": 120
+    "zombie": false
   }
 }

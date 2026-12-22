@@ -1,27 +1,27 @@
 {
   "schema": "constellation.verified-state/1",
-  "made": 1797979268,
+  "made": 1797980148,
   "mood": "happy",
   "stage": 2,
-  "wing_tempo_bpm": 91.35,
-  "wing_cycles": 0.952,
-  "aurora_intensity": 0.869,
+  "wing_tempo_bpm": 91.14,
+  "wing_cycles": 0.949,
+  "aurora_intensity": 0.844,
   "kp": {
     "raw": 0.0,
-    "smoothed": 0.7,
+    "smoothed": 0.68,
     "level": "quiet",
     "storm": "G0",
     "forecast_max_24h": 3.33
   },
   "ronin": {
-    "calm_raw": 92.3,
-    "calm_drifted": 89.77,
+    "calm_raw": 92.52,
+    "calm_drifted": 89.85,
     "tier": "Shizuka"
   },
   "song": {
     "schema": "stemlab.song/1",
-    "title": "Sky Song (A major, 88.55 BPM)",
-    "bpm": 88.55,
+    "title": "Sky Song (A major, 88.42 BPM)",
+    "bpm": 88.42,
     "tonic": "A",
     "mode": "major",
     "round_trip": {
@@ -34,8 +34,8 @@
     "schema": "relicforge.card/1",
     "tool": "steve81uk/relic-forge/tools/cowsay-ng/cowsay_ng.py --card --svg",
     "svg_path": "/home/runner/work/constellation/constellation/out/card.svg",
-    "svg_sha256": "23ad9c6cf1ae09700a5a243c13c279527be6c11ff95fb2640807ac5853af6aea",
-    "punch_text": "CONSTELLATION 2026-12-22 KP 0.70 SHIZUKA 88.5BPM HAPPY RMX:5d9596e8321c"
+    "svg_sha256": "6e2da4443ccb96b4bbb9724f83612a2843634561695d51f0202c53da224aee21",
+    "punch_text": "CONSTELLATION 2026-12-22 KP 0.68 SHIZUKA 88.4BPM HAPPY RMX:3f8196f598c4"
   },
   "provenance": {
     "verified": true,
@@ -48,84 +48,23 @@
     "proofs": {
       "assembly": {
         "verified": true,
-        "remixed_sha256": "72efe25a45b5112cc66ecbaec0a140b7191c9218452e0e65d291f8e9baabb218"
+        "remixed_sha256": "66f8de81367558d23bf6e3aad17321c575c3a1575fa78d21cacd64da57bd3b67"
       },
       "algol": {
         "verified": true,
-        "remixed_sha256": "f3c4a4bf70fe992dbb433de13ee0ae632614aa193d8f0213141f7cc456c5da63"
+        "remixed_sha256": "dd775eb26d6a8a9b8fb74e8dc42def1799608d046dcc05336b2073f6e364050d"
       },
       "lisp": {
         "verified": true,
-        "remixed_sha256": "3693f0aceddd3a1d0cd3f4aa4dbdbefd96604390bba1f512fd0cd81596c63925"
+        "remixed_sha256": "e00a6454881f0ad2ced82634c66cc0ceb29fbfc860fddf0722b55c04a7ccb2d7"
       }
     },
-    "rmx_sha256": "5d9596e8321cef0b9518d6b3868d16edd63e9986d29fba965fd3876ffa4c88e3",
-    "checksum": 1521,
-    "report_line": "CONSTELLATION 70 2 1 956 1521",
-    "sources_sha256": "78b804f5b5478f347fdd375c3c3d0d8be430c763c6bcc1cb1cb6bc7d107ab792"
+    "rmx_sha256": "3f8196f598c45565289d74c1d2c47527d50ae48a1268d872589c333cc5f4050e",
+    "checksum": 1503,
+    "report_line": "CONSTELLATION 68 2 1 952 1503",
+    "sources_sha256": "1b1711fcb970f8a131dfe1ab5dbe9375b889cef037393e2645be7ac473ef2967"
   },
   "sidecars": {
-    "zombie": true
-  },
-  "city": {
-    "city": "Cambridge",
-    "population": 500,
-    "ticks": 120,
-    "survivors": 313,
-    "panic_index": 0.213,
-    "curve": [
-      {
-        "tick": 0,
-        "survivors": 500
-      },
-      {
-        "tick": 10,
-        "survivors": 477
-      },
-      {
-        "tick": 20,
-        "survivors": 456
-      },
-      {
-        "tick": 30,
-        "survivors": 436
-      },
-      {
-        "tick": 40,
-        "survivors": 418
-      },
-      {
-        "tick": 50,
-        "survivors": 401
-      },
-      {
-        "tick": 60,
-        "survivors": 386
-      },
-      {
-        "tick": 70,
-        "survivors": 371
-      },
-      {
-        "tick": 80,
-        "survivors": 357
-      },
-      {
-        "tick": 90,
-        "survivors": 345
-      },
-      {
-        "tick": 100,
-        "survivors": 333
-      },
-      {
-        "tick": 110,
-        "survivors": 323
-      },
-      {
-        "tick": 120,
-        "survivors": 313
-      }
-    ]
+    "zombie": false
   }
 }
