@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Constellation — One Night</title>
+<style>
+  :root {
+    --bg: #070b16; --panel: #0f1629; --border: #1e2a4a; --text: #e6ecf8;
+    --muted: #8ea0c6; --accent: #5ef2c0; --accent2: #8c7bff; --warn: #ffb84d; --storm: #ff5c8a;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; background: radial-gradient(circle at 20% 0%, #101b36 0%, var(--bg) 60%); color: var(--text); line-height: 1.5; }
+  main { max-width: 1080px; margin: 0 auto; padding: 2rem 1.25rem 4rem; }
+  header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 1rem; border-bottom: 1px solid var(--border); padding-bottom: 1.25rem; margin-bottom: 2rem; }
+  h1 { margin: 0; font-size: 2rem; letter-spacing: 0.02em; }
+  .subtitle { color: var(--muted); margin: 0.25rem 0 0; font-size: 0.95rem; }
+  .badge { display: inline-flex; align-items: center; gap: 0.45rem; padding: 0.35rem 0.75rem; border-radius: 999px; font-size: 0.82rem; font-weight: 600; background: rgba(94,242,192,0.12); color: var(--accent); border: 1px solid rgba(94,242,192,0.35); }
+  .layout { display: grid; grid-template-columns: 1.25fr 0.85fr; gap: 1.5rem; align-items: start; }
+  @media (max-width: 860px) { .layout { grid-template-columns: 1fr; } }
+  .chapters { display: grid; gap: 1rem; }
+  .card { background: rgba(15,22,41,0.88); border: 1px solid var(--border); border-radius: 14px; padding: 1.15rem 1.25rem; }
+  .card h2 { margin: 0 0 0.5rem; font-size: 1rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--accent); }
+  .metrics { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 0.75rem; }
+  .metric { background: rgba(7,11,22,0.6); border: 1px solid var(--border); border-radius: 10px; padding: 0.6rem 0.75rem; }
+  .metric .k { font-size: 0.72rem; text-transform: uppercase; color: var(--muted); }
+  .metric .v { font-size: 1.2rem; font-weight: 700; margin-top: 0.1rem; }
+  .punch-wrap { background: #efdcae; border-radius: 10px; padding: 0.5rem; overflow: hidden; }
+  .punch-wrap img { display: block; width: 100%; height: auto; }
+  .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.82rem; word-break: break-all; color: var(--muted); }
+  .reel-panel { position: sticky; top: 1rem; }
+  .reel-stage { position: relative; width: 100%; max-width: 340px; margin: 0 auto; aspect-ratio: 9 / 16; border-radius: 18px; overflow: hidden; border: 2px solid var(--border); background: #050811; box-shadow: 0 20px 50px rgba(0,0,0,0.55); }
+  .reel-stage canvas { width: 100%; height: 100%; display: block; }
+  .reel-endcard { position: absolute; inset: 0; display: none; flex-direction: column; justify-content: center; align-items: center; padding: 1rem; background: linear-gradient(180deg, #0b1020, #161d34); text-align: center; }
+  .reel-endcard.active { display: flex; }
+  .reel-controls { display: flex; justify-content: center; gap: 0.5rem; margin-top: 0.9rem; flex-wrap: wrap; }
+  button { background: #172342; color: var(--text); border: 1px solid var(--border); border-radius: 8px; padding: 0.45rem 0.85rem; cursor: pointer; font-weight: 600; font-size: 0.85rem; }
+  button:hover { border-color: var(--accent); color: var(--accent); }
+  .timeline { display: flex; gap: 4px; margin-top: 0.75rem; }
+  .timeline button { flex: 1; padding: 0.35rem 0.25rem; font-size: 0.75rem; }
+  .timeline button.on { background: rgba(94,242,192,0.18); border-color: var(--accent); color: var(--accent); }
+  footer { margin-top: 2.5rem; padding-top: 1rem; border-top: 1px solid var(--border); font-size: 0.85rem; color: var(--muted); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.5rem; }
+  a { color: var(--accent); text-decoration: none; }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <div>
+      <h1>Constellation — One Night</h1>
+      <p class="subtitle" id="nightStamp">Loading verified night state…</p>
+    </div>
+    <span class="badge" id="verifyBadge">Checking relicmix provenance…</span>
+  </header>
+
+  <div class="layout">
+    <section class="chapters">
+      <article class="card">
+        <h2>I. Sky — Yggdrasil Observatory</h2>
+        <div class="metrics" id="skyMetrics"></div>
+      </article>
+      <article class="card">
+        <h2>II. Mood — Ronin Drift &amp; Glyphwake</h2>
+        <div class="metrics" id="moodMetrics"></div>
+      </article>
+      <article class="card">
+        <h2>III. Song — StemLab Temporal Clock</h2>
+        <div class="metrics" id="songMetrics"></div>
+      </article>
+      <article class="card">
+        <h2>IV. City — Cambridge Outbreak Curve</h2>
+        <div class="metrics" id="cityMetrics"></div>
+      </article>
+      <article class="card">
+        <h2>V. Record — Relic Forge IBM 80-Column Card</h2>
+        <div class="punch-wrap"><img id="cardImg" src="out/card.svg" alt="Relic Forge IBM punched card"></div>
+      </article>
+      <article class="card">
+        <h2>Gate — Relicmix Multi-Era Provenance</h2>
+        <div class="mono" id="provBlock"></div>
+      </article>
+    </section>
+
+    <aside class="card reel-panel">
+      <h2>Night Reel — First Slice (1080×1920)</h2>
+      <div class="reel-stage">
+        <canvas id="reelCanvas" width="360" height="640"></canvas>
+        <div class="reel-endcard" id="endCardOverlay">
+          <div style="font-size:0.78rem;letter-spacing:0.12em;text-transform:uppercase;color:#5ef2c0;margin-bottom:0.75rem;">Relic Forge End Card</div>
+          <div class="punch-wrap" style="width:100%"><img src="out/card.svg" alt="End card"></div>
+          <div class="mono" id="endCardHash" style="margin-top:0.75rem;color:#c7d4f0;"></div>
+        </div>
+      </div>
+      <div class="timeline" id="frameTabs"></div>
+      <div class="reel-controls">
+        <button id="prevBtn" type="button">Prev</button>
+        <button id="playBtn" type="button">Pause</button>
+        <button id="nextBtn" type="button">Next</button>
+      </div>
+      <p class="subtitle" id="frameCaption" style="text-align:center;margin-top:0.6rem;"></p>
+    </aside>
+  </div>
+
+  <footer>
+    <span>World data public · Personal state sealed in <a href="https://github.com/steve81uk/chrono-quine">chrono-quine</a> vault (STATE_KEY)</span>
+    <span><a href="bulletin.json">bulletin.json</a> · <a href="state/verified_state.json">verified_state.json</a> · <a href="out/night_reel.json">night_reel.json</a> · <a href="sources.json">sources.json</a></span>
+  </footer>
+</main>
+<script>
+(function () {
+  const $ = id => document.getElementById(id);
+  const metric = (k, v) => '<div class="metric"><div class="k">' + k + '</div><div class="v">' + v + '</div></div>';
+  const PALETTES = {
+    calm: ['#071226', '#184f6e', '#5ef2c0'],
+    happy: ['#0d132b', '#1d6b68', '#ffd166'],
+    stormy: ['#19071f', '#5b1e6e', '#ff5c8a'],
+    rainy: ['#0a1524', '#264b6e', '#72d6ff']
+  };
+
+  let reel = null, frameIdx = 0, playing = true, tick = 0, lastSwitch = performance.now();
+
+  function renderFrame() {
+    if (!reel || !reel.frames || !reel.frames.length) return;
+    const f = reel.frames[frameIdx];
+    const overlay = $('endCardOverlay');
+    const canvas = $('reelCanvas');
+    const ctx = canvas.getContext('2d');
+    const W = canvas.width, H = canvas.height;
+
+    Array.from($('frameTabs').children).forEach((b, i) => b.classList.toggle('on', i === frameIdx));
+    $('frameCaption').textContent = (f.section || '') + ' · ' + (f.name || f.type) + ' (' + f.t_start + 's–' + f.t_end + 's)';
+
+    if (f.type === 'end_card') {
+      overlay.classList.add('active');
+      $('endCardHash').textContent = 'RMX SHA-256: ' + (f.provenance_sha256 || '').slice(0, 16);
+      return;
+    }
+    overlay.classList.remove('active');
+
+    const L = f.layers || {};
+    const au = L.aurora || { intensity: 0.3, palette: 'calm', kp_smoothed: 1.5, curtain_speed: 0.6 };
+    const pal = PALETTES[au.palette] || PALETTES.calm;
+
+    const grad = ctx.createLinearGradient(0, 0, 0, H);
+    grad.addColorStop(0, pal[0]);
+    grad.addColorStop(0.55, pal[1]);
+    grad.addColorStop(1, '#050811');
+    ctx.fillStyle = grad;
+    ctx.fillRect(0, 0, W, H);
+
+    // Aurora curtains
+    const phase = tick * 0.03 * (au.curtain_speed || 0.7);
+    for (let band = 0; band < 4; band++) {
+      ctx.beginPath();
+      const baseY = 110 + band * 45;
+      for (let x = 0; x <= W; x += 12) {
+        const y = baseY + Math.sin(x * 0.018 + phase + band * 1.4) * (18 + 30 * (au.intensity || 0.3));
+        if (x === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+      }
+      ctx.strokeStyle = pal[2];
+      ctx.globalAlpha = 0.22 + 0.35 * (au.intensity || 0.3);
+      ctx.lineWidth = 14 - band * 2;
+      ctx.stroke();
+    }
+    ctx.globalAlpha = 1;
+
+    // Header
+    ctx.fillStyle = '#e6ecf8';
+    ctx.font = 'bold 14px system-ui, sans-serif';
+    ctx.fillText('NIGHT REEL · ' + (f.name || 'SCENE').toUpperCase(), 20, 34);
+    ctx.fillStyle = '#8ea0c6';
+    ctx.font = '12px ui-monospace, monospace';
+    ctx.fillText('BEAT #' + f.beat_index + '  ·  ' + (reel.clock.bpm || 0) + ' BPM  ·  ' + (reel.clock.key || ''), 20, 54);
+
+    // Kp Dial
+    const dial = L.kp_dial || { smoothed: 1, storm_scale: 'G0', ronin_tier: 'Shizuka', needle_deg: -90 };
+    const cx = W / 2, cy = 310, r = 74;
+    ctx.strokeStyle = 'rgba(255,255,255,0.18)';
+    ctx.lineWidth = 10;
+    ctx.beginPath();
+    ctx.arc(cx, cy, r, Math.PI * 0.83, Math.PI * 2.17);
+    ctx.stroke();
+    const rad = ((dial.needle_deg || -90) - 90) * Math.PI / 180;
+    ctx.strokeStyle = pal[2];
+    ctx.lineWidth = 4;
+    ctx.beginPath();
+    ctx.moveTo(cx, cy);
+    ctx.lineTo(cx + Math.cos(rad) * (r - 12), cy + Math.sin(rad) * (r - 12));
+    ctx.stroke();
+    ctx.fillStyle = '#e6ecf8';
+    ctx.textAlign = 'center';
+    ctx.font = 'bold 22px system-ui, sans-serif';
+    ctx.fillText('Kp ' + Number(dial.smoothed).toFixed(2), cx, cy + 36);
+    ctx.font = '12px ui-monospace, monospace';
+    ctx.fillStyle = '#8ea0c6';
+    ctx.fillText(dial.storm_scale + ' · ' + dial.ronin_tier, cx, cy + 54);
+
+    // Dragonfly wing beat pulse
+    const df = L.dragonfly_wing_phase || { wing_tempo_bpm: 96, mood: 'calm' };
+    const flap = Math.sin(tick * 0.14 * ((df.wing_tempo_bpm || 96) / 96)) * 18;
+    ctx.strokeStyle = '#5ef2c0';
+    ctx.lineWidth = 3;
+    ctx.beginPath();
+    ctx.moveTo(cx - 48, 430 - flap); ctx.lineTo(cx, 436); ctx.lineTo(cx + 48, 430 - flap);
+    ctx.stroke();
+    ctx.fillStyle = '#8ea0c6';
+    ctx.font = '11px ui-monospace, monospace';
+    ctx.fillText('GLYPHWAKE · ' + df.mood.toUpperCase() + ' · ' + df.wing_tempo_bpm + ' BPM', cx, 462);
+
+    // City curve bar
+    const city = L.city_curve || { city: 'Cambridge', survivors: 400, population: 500, panic_index: 0.2 };
+    const pct = Math.max(0, Math.min(1, city.survivors / Math.max(1, city.population)));
+    ctx.textAlign = 'left';
+    ctx.fillStyle = '#e6ecf8';
+    ctx.font = '12px ui-monospace, monospace';
+    ctx.fillText(city.city.toUpperCase() + ' SURVIVORS: ' + city.survivors + '/' + city.population, 24, 535);
+    ctx.fillStyle = 'rgba(255,255,255,0.12)';
+    ctx.fillRect(24, 548, W - 48, 14);
+    ctx.fillStyle = pal[2];
+    ctx.fillRect(24, 548, (W - 48) * pct, 14);
+    ctx.fillStyle = '#8ea0c6';
+    ctx.fillText('PANIC INDEX ' + city.panic_index + ' · TICK ' + city.tick, 24, 582);
+  }
+
+  function loop(now) {
+    tick++;
+    if (playing && reel && reel.frames.length && now - lastSwitch > 3200) {
+      frameIdx = (frameIdx + 1) % reel.frames.length;
+      lastSwitch = now;
+    }
+    renderFrame();
+    requestAnimationFrame(loop);
+  }
+
+  Promise.all([
+    fetch('state/verified_state.json').then(r => r.json()),
+    fetch('out/bulletin.json').then(r => r.json()),
+    fetch('out/night_reel.json').then(r => r.json())
+  ]).then(([vs, bul, nr]) => {
+    reel = nr;
+    const when = new Date((vs.made || 0) * 1000).toUTCString();
+    $('nightStamp').textContent = 'Verified snapshot: ' + when;
+    $('verifyBadge').textContent = vs.provenance && vs.provenance.verified
+      ? '✓ relicmix verified (' + vs.provenance.targets.join(', ') + ')'
+      : '⚠ unverified';
+
+    $('skyMetrics').innerHTML =
+      metric('Kp Raw', vs.kp.raw) +
+      metric('Kp Smoothed', vs.kp.smoothed) +
+      metric('Storm', vs.kp.storm + ' (' + vs.kp.level + ')') +
+      metric('24h Peak', vs.kp.forecast_max_24h ?? 'n/a');
+
+    $('moodMetrics').innerHTML =
+      metric('Ronin Tier', vs.ronin.tier) +
+      metric('Ronin Calm', vs.ronin.calm_drifted + '/100') +
+      metric('Glyphwake Mood', vs.mood) +
+      metric('Wing Tempo', vs.wing_tempo_bpm + ' BPM');
+
+    $('songMetrics').innerHTML =
+      metric('BPM', vs.song.bpm) +
+      metric('Key', vs.song.tonic + ' ' + vs.song.mode) +
+      metric('Round Trip', vs.song.round_trip && vs.song.round_trip.match ? 'Match' : 'Check') +
+      metric('Beat Count', nr.clock.beat_count);
+
+    $('cityMetrics').innerHTML =
+      metric('City', 'Cambridge') +
+      metric('Survivors', bul.city.survivors + ' / ' + bul.city.population) +
+      metric('Ticks', bul.city.ticks);
+
+    $('provBlock').innerHTML =
+      'verifier: ' + vs.provenance.verifier + '<br>' +
+      'targets: ' + vs.provenance.targets.join(', ') + '<br>' +
+      'rmx_sha256: ' + vs.provenance.rmx_sha256 + '<br>' +
+      'checksum: ' + vs.provenance.checksum;
+
+    const tabs = $('frameTabs');
+    nr.frames.forEach((f, idx) => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.textContent = f.type === 'end_card' ? 'Card' : (f.section || ('F' + idx));
+      b.onclick = () => { frameIdx = idx; lastSwitch = performance.now(); renderFrame(); };
+      tabs.appendChild(b);
+    });
+
+    $('prevBtn').onclick = () => { frameIdx = (frameIdx - 1 + nr.frames.length) % nr.frames.length; lastSwitch = performance.now(); renderFrame(); };
+    $('nextBtn').onclick = () => { frameIdx = (frameIdx + 1) % nr.frames.length; lastSwitch = performance.now(); renderFrame(); };
+    $('playBtn').onclick = () => { playing = !playing; $('playBtn').textContent = playing ? 'Pause' : 'Play'; lastSwitch = performance.now(); };
+
+    requestAnimationFrame(loop);
+  }).catch(err => {
+    $('nightStamp').textContent = 'Error loading state: ' + err.message;
+  });
+})();
+</script>
+</body>
+</html>

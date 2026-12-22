@@ -1,14 +1,14 @@
 {
   "schema": "constellation.bulletin/2",
-  "made": 1797966933,
+  "made": 1797970462,
   "kp": {
-    "now": 1.0,
-    "smoothed": 1.0,
+    "now": 0.33,
+    "smoothed": 0.93,
     "storm": "G0",
-    "forecast_max_24h": 3.67
+    "forecast_max_24h": 3.0
   },
   "song": {
-    "bpm": 90.5,
+    "bpm": 90.05,
     "tonic": "B",
     "mode": "major",
     "round_trip": {
@@ -19,7 +19,7 @@
   },
   "mood": {
     "tier": "Shizuka",
-    "drifted": 89.0,
+    "drifted": 89.08,
     "glyphwake_mood": "happy"
   },
   "city": {
@@ -29,7 +29,7 @@
   },
   "provenance": {
     "verified": true,
-    "rmx_sha256": "f92b761bd8715cddb2c0d886e4874879bd2a9b64922198f1aba48ae1238a7db8",
+    "rmx_sha256": "843ac061dc9a7984ebc13ed10e743c76516d408cda8f88087536790027971fa7",
     "targets": [
       "assembly",
       "algol",

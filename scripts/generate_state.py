@@ -749,7 +749,11 @@ def main(argv: list[str] | None = None) -> int:
 
     steady_path.write_text(json.dumps(steady, indent=2) + "\n", encoding="utf-8")
     (state_dir / "verified_state.json").write_text(json.dumps(verified_state, indent=2) + "\n", encoding="utf-8")
-    (out_dir / "bulletin.json").write_text(json.dumps(bulletin, indent=2) + "\n", encoding="utf-8")
+    bul_txt = json.dumps(bulletin, indent=2) + "\n"
+    (out_dir / "bulletin.json").write_text(bul_txt, encoding="utf-8")
+    (root / "bulletin.json").write_text(bul_txt, encoding="utf-8")
+    if (out_dir / "card.svg").is_file():
+        (root / "card.svg").write_text((out_dir / "card.svg").read_text(encoding="utf-8"), encoding="utf-8")
     (out_dir / "night_reel.json").write_text(json.dumps(night_reel, indent=2) + "\n", encoding="utf-8")
 
     print(

@@ -1,0 +1,39 @@
+{
+  "schema": "constellation.bulletin/2",
+  "made": 1797970462,
+  "kp": {
+    "now": 0.33,
+    "smoothed": 0.93,
+    "storm": "G0",
+    "forecast_max_24h": 3.0
+  },
+  "song": {
+    "bpm": 90.05,
+    "tonic": "B",
+    "mode": "major",
+    "round_trip": {
+      "match": true,
+      "bpm_delta": 0.0,
+      "key_match": true
+    }
+  },
+  "mood": {
+    "tier": "Shizuka",
+    "drifted": 89.08,
+    "glyphwake_mood": "happy"
+  },
+  "city": {
+    "survivors": 310,
+    "population": 500,
+    "ticks": 120
+  },
+  "provenance": {
+    "verified": true,
+    "rmx_sha256": "843ac061dc9a7984ebc13ed10e743c76516d408cda8f88087536790027971fa7",
+    "targets": [
+      "assembly",
+      "algol",
+      "lisp"
+    ]
+  }
+}
