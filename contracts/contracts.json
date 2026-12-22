@@ -1,0 +1,128 @@
+{
+  "schema": "constellation.contracts/1",
+  "privacy_rule": "World data (sky, song clock, city curve, punched card, verified state) is public. Personal data (location, sleep, movement, Telegram chat, glyph history) stays exclusively inside chrono-quine's encrypted vault.gpg sealed with the STATE_KEY GitHub Actions secret.",
+  "contracts": {
+    "sky_snapshot": {
+      "schema": "yggdrasil.space/1",
+      "producer": "steve81uk/yggdrasil-observatory",
+      "sources": [
+        "data/space.json",
+        "data/feeds.js (window.SKOLL_DATA)",
+        "NOAA SWPC fallback"
+      ],
+      "fields": [
+        "made",
+        "kp.now",
+        "kp.nowcast",
+        "kp.forecast_max_24h",
+        "kp.storm",
+        "wind.speed_kms",
+        "mag.bz_nt",
+        "aurora.max_pct",
+        "aurora.here_pct"
+      ]
+    },
+    "temporal_clock": {
+      "schema": "stemlab.song/1",
+      "producer": "steve81uk/stemlab",
+      "fields": [
+        "title",
+        "duration",
+        "tempo.bpm",
+        "tempo.meter",
+        "key.tonic",
+        "key.mode",
+        "beats",
+        "downbeats",
+        "sections"
+      ]
+    },
+    "mood_readiness": {
+      "schema": "ronin.drift/1",
+      "producer": "steve81uk/RoninHealthEngine",
+      "formula": "filtered = raw + (prev - raw) * 2^(-dt / half_life)",
+      "kp_filter": {
+        "upward_half_life_h": 1,
+        "downward_half_life_h": 6,
+        "storm_enter": 5,
+        "storm_exit": 4.5,
+        "unsettled_enter": 4,
+        "unsettled_exit": 3.5
+      },
+      "readiness_tiers": {
+        "Shizuka": ">=88 enter / >=82 stay",
+        "Konton": ">=62 enter / >=58 stay",
+        "Recovery": "<58"
+      }
+    },
+    "provenance_gate": {
+      "schema": "relicmix.verify/1",
+      "producer": "steve81uk/relicmix",
+      "tool": "python3 remix.py <program.rmx> <target> --verify",
+      "targets": [
+        "assembly",
+        "algol",
+        "lisp"
+      ],
+      "policy": "fail-closed: every target must exit 0 and emit 'C VERIFIED: same final state', and executed env must match expected state before any output file is written."
+    },
+    "personal_vault": {
+      "schema": "chrono-quine.vault/1",
+      "owner": "steve81uk/chrono-quine",
+      "file": "vault.gpg",
+      "required_secret": "STATE_KEY",
+      "protected_paths": [
+        "state",
+        "lang/rules.gs",
+        "lang/ebb.eb",
+        "lang/ebb.eb.graves"
+      ]
+    },
+    "end_card": {
+      "schema": "relicforge.card/1",
+      "producer": "steve81uk/relic-forge",
+      "tool": "python3 tools/cowsay-ng/cowsay_ng.py --card --svg out/card.svg"
+    },
+    "verified_state": {
+      "schema": "constellation.verified-state/1",
+      "consumer": [
+        "steve81uk/chrono-quine/glue/dragonfly.js",
+        "constellation Night Reel"
+      ],
+      "fields": [
+        "schema",
+        "made",
+        "mood",
+        "stage",
+        "wing_tempo_bpm",
+        "wing_cycles",
+        "aurora_intensity",
+        "kp",
+        "ronin",
+        "song",
+        "provenance"
+      ]
+    },
+    "bulletin": {
+      "schema": "constellation.bulletin/2",
+      "consumer": "steve81uk/chrono-quine/glue/sky.sh",
+      "fields": [
+        "schema",
+        "made",
+        "kp",
+        "song",
+        "mood",
+        "city",
+        "provenance"
+      ]
+    },
+    "night_reel": {
+      "schema": "constellation.night-reel/1",
+      "resolution": [
+        1080,
+        1920
+      ],
+      "description": "First-slice vertical 60s reel descriptor: song sections cut on beats with aurora from Kp, Cambridge city curve, Kp dial, dragonfly wing phase, ending on Relic Forge IBM punched card."
+    }
+  }
+}

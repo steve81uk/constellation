@@ -1,0 +1,97 @@
+{
+  "schema": "constellation.sources/1",
+  "updated_at": "2026-12-22T00:00:00Z",
+  "note": "Pinned to open PR branches (claude/nice-ride-0tol78) as of 2026-12-22. After merging the PRs in order, switch each ref to 'main' and refresh sha.",
+  "merge_order": [
+    "yggdrasil-observatory#1",
+    "stemlab#5",
+    "relic-forge#2",
+    "RoninHealthEngine#1",
+    "zombie-apocalypse-sim#1",
+    "neon-drifter#1",
+    "relicmix#1",
+    "chrono-quine#1"
+  ],
+  "repos": {
+    "yggdrasil-observatory": {
+      "repo": "steve81uk/yggdrasil-observatory",
+      "chapter": "I. Sky",
+      "pr": 1,
+      "ref": "claude/nice-ride-0tol78",
+      "target_ref": "main",
+      "sha": "ab5aeed4b0ef76c18455f0779143ec1d2a97b1fb",
+      "contract": "yggdrasil.space/1",
+      "feeds_url": "https://steve81uk.github.io/yggdrasil-observatory/data/feeds.js",
+      "space_url": "https://steve81uk.github.io/yggdrasil-observatory/data/space.json"
+    },
+    "RoninHealthEngine": {
+      "repo": "steve81uk/RoninHealthEngine",
+      "chapter": "II. Mood",
+      "pr": 1,
+      "ref": "claude/nice-ride-0tol78",
+      "target_ref": "main",
+      "sha": "997bfff32a7c92a658284ff86b48bbd5811aea86",
+      "contract": "ronin.drift/1",
+      "entry": "src/engine/drift.ts"
+    },
+    "stemlab": {
+      "repo": "steve81uk/stemlab",
+      "chapter": "III. Song",
+      "pr": 5,
+      "ref": "claude/nice-ride-0tol78",
+      "target_ref": "main",
+      "sha": "bf2ea2d96a031ba6903e468bbb301731ec57929c",
+      "contract": "stemlab.song/1",
+      "entry": "app/song.py"
+    },
+    "zombie-apocalypse-sim": {
+      "repo": "steve81uk/zombie-apocalypse-sim",
+      "chapter": "IV. City",
+      "pr": 1,
+      "ref": "claude/nice-ride-0tol78",
+      "target_ref": "main",
+      "sha": "bd51b8729b19aeae455d1bbf2508b828ae7df723",
+      "contract": "city.curve/1"
+    },
+    "relic-forge": {
+      "repo": "steve81uk/relic-forge",
+      "chapter": "V. Record",
+      "pr": 2,
+      "ref": "claude/nice-ride-0tol78",
+      "target_ref": "main",
+      "sha": "b68134c6085284da9ab7981c4a49fbf8de98540f",
+      "contract": "relicforge.card/1",
+      "entry": "tools/cowsay-ng/cowsay_ng.py"
+    },
+    "neon-drifter": {
+      "repo": "steve81uk/neon-drifter",
+      "chapter": "VI. Fly it",
+      "pr": 1,
+      "ref": "claude/nice-ride-0tol78",
+      "target_ref": "main",
+      "sha": "efb1b7474e7727d476199c9b114366faf4e76478",
+      "contract": "neondrifter.space/1"
+    },
+    "relicmix": {
+      "repo": "steve81uk/relicmix",
+      "chapter": "Gate. Provenance",
+      "pr": 1,
+      "ref": "claude/nice-ride-0tol78",
+      "target_ref": "main",
+      "sha": "d698480074230933257801d1062bfd121c711129",
+      "contract": "relicmix.verify/1",
+      "entry": "remix.py"
+    },
+    "chrono-quine": {
+      "repo": "steve81uk/chrono-quine",
+      "chapter": "Companion. Glyphwake",
+      "pr": 1,
+      "ref": "claude/nice-ride-0tol78",
+      "target_ref": "main",
+      "sha": "2e00b15374f6f301e98f51e1a372c08278d32fb9",
+      "contract": "constellation.bulletin/2",
+      "consumer": "glue/dragonfly.js",
+      "vault_secret": "STATE_KEY"
+    }
+  }
+}

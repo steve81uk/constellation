@@ -1,0 +1,238 @@
+{
+  "schema": "constellation.night-reel/1",
+  "made": 1797966933,
+  "resolution": {
+    "width": 1080,
+    "height": 1920,
+    "aspect": "9:16"
+  },
+  "clock": {
+    "schema": "stemlab.song/1",
+    "title": "Sky Song (B major, 90.5 BPM)",
+    "bpm": 90.5,
+    "key": "B major",
+    "duration_s": 60.0,
+    "beat_count": 90
+  },
+  "gates": {
+    "relicmix_verified": true,
+    "song_round_trip": true,
+    "deterministic_descriptor": true
+  },
+  "provenance": {
+    "verified": true,
+    "verifier": "steve81uk/relicmix/remix.py --verify",
+    "targets": [
+      "assembly",
+      "algol",
+      "lisp"
+    ],
+    "proofs": {
+      "assembly": {
+        "verified": true,
+        "remixed_sha256": "5bc792004b33ff8e1e2dc72dab4562a7e36847056e3236416fa7aadf552dcec7"
+      },
+      "algol": {
+        "verified": true,
+        "remixed_sha256": "f2aa2ffd62bf79d97236ba80e6796a3efe1c9acc73f0b9173f3783451a610da1"
+      },
+      "lisp": {
+        "verified": true,
+        "remixed_sha256": "e0c93bce4ba011da9fd67d821d933d15576a2068db53b95c48a0fa60e9c34e4d"
+      }
+    },
+    "rmx_sha256": "f92b761bd8715cddb2c0d886e4874879bd2a9b64922198f1aba48ae1238a7db8",
+    "checksum": 1780,
+    "report_line": "CONSTELLATION 100 2 1 1005 1780",
+    "sources_sha256": "eff0f43ab4abab2f33b53570dc51d4cb286dd16e21dd12cdc5c48f33128a612a"
+  },
+  "frames": [
+    {
+      "index": 0,
+      "type": "scene",
+      "section": "A",
+      "name": "Sky Awakening",
+      "t_start": 0.0,
+      "t_end": 11.934,
+      "duration_s": 11.934,
+      "beat_index": 0,
+      "energy": 0.33,
+      "width": 1080,
+      "height": 1920,
+      "layers": {
+        "aurora": {
+          "kp": 1.0,
+          "kp_smoothed": 1.0,
+          "intensity": 1.0,
+          "palette": "happy",
+          "curtain_speed": 1.8
+        },
+        "city_curve": {
+          "city": "Cambridge",
+          "population": 500,
+          "tick": 0,
+          "survivors": 500,
+          "panic_index": 0.24
+        },
+        "kp_dial": {
+          "value": 1.0,
+          "smoothed": 1.0,
+          "storm_scale": "G0",
+          "ronin_tier": "Shizuka",
+          "needle_deg": -93.3
+        },
+        "dragonfly_wing_phase": {
+          "mood": "happy",
+          "stage": 2,
+          "wing_tempo_bpm": 94.5,
+          "phase_rad": 0.0
+        }
+      }
+    },
+    {
+      "index": 1,
+      "type": "scene",
+      "section": "B",
+      "name": "Solar Wind Drift",
+      "t_start": 11.934,
+      "t_end": 27.845,
+      "duration_s": 15.911,
+      "beat_index": 18,
+      "energy": 0.53,
+      "width": 1080,
+      "height": 1920,
+      "layers": {
+        "aurora": {
+          "kp": 1.0,
+          "kp_smoothed": 1.0,
+          "intensity": 1.0,
+          "palette": "happy",
+          "curtain_speed": 1.8
+        },
+        "city_curve": {
+          "city": "Cambridge",
+          "population": 500,
+          "tick": 30,
+          "survivors": 435,
+          "panic_index": 0.24
+        },
+        "kp_dial": {
+          "value": 1.0,
+          "smoothed": 1.0,
+          "storm_scale": "G0",
+          "ronin_tier": "Shizuka",
+          "needle_deg": -93.3
+        },
+        "dragonfly_wing_phase": {
+          "mood": "happy",
+          "stage": 2,
+          "wing_tempo_bpm": 94.5,
+          "phase_rad": 3.1416
+        }
+      }
+    },
+    {
+      "index": 2,
+      "type": "scene",
+      "section": "C",
+      "name": "Cambridge Curve",
+      "t_start": 27.845,
+      "t_end": 43.757,
+      "duration_s": 15.912,
+      "beat_index": 42,
+      "energy": 0.67,
+      "width": 1080,
+      "height": 1920,
+      "layers": {
+        "aurora": {
+          "kp": 1.0,
+          "kp_smoothed": 1.0,
+          "intensity": 1.0,
+          "palette": "happy",
+          "curtain_speed": 1.8
+        },
+        "city_curve": {
+          "city": "Cambridge",
+          "population": 500,
+          "tick": 60,
+          "survivors": 384,
+          "panic_index": 0.24
+        },
+        "kp_dial": {
+          "value": 1.0,
+          "smoothed": 1.0,
+          "storm_scale": "G0",
+          "ronin_tier": "Shizuka",
+          "needle_deg": -93.3
+        },
+        "dragonfly_wing_phase": {
+          "mood": "happy",
+          "stage": 2,
+          "wing_tempo_bpm": 94.5,
+          "phase_rad": 3.1416
+        }
+      }
+    },
+    {
+      "index": 3,
+      "type": "scene",
+      "section": "B",
+      "name": "Aurora Crest",
+      "t_start": 43.757,
+      "t_end": 53.702,
+      "duration_s": 9.945,
+      "beat_index": 66,
+      "energy": 0.58,
+      "width": 1080,
+      "height": 1920,
+      "layers": {
+        "aurora": {
+          "kp": 1.0,
+          "kp_smoothed": 1.0,
+          "intensity": 1.0,
+          "palette": "happy",
+          "curtain_speed": 1.8
+        },
+        "city_curve": {
+          "city": "Cambridge",
+          "population": 500,
+          "tick": 90,
+          "survivors": 342,
+          "panic_index": 0.24
+        },
+        "kp_dial": {
+          "value": 1.0,
+          "smoothed": 1.0,
+          "storm_scale": "G0",
+          "ronin_tier": "Shizuka",
+          "needle_deg": -93.3
+        },
+        "dragonfly_wing_phase": {
+          "mood": "happy",
+          "stage": 2,
+          "wing_tempo_bpm": 94.5,
+          "phase_rad": 3.1416
+        }
+      }
+    },
+    {
+      "index": 4,
+      "type": "end_card",
+      "section": "D",
+      "name": "Punched Card",
+      "t_start": 53.702,
+      "t_end": 60.0,
+      "duration_s": 6.298,
+      "beat_index": 81,
+      "width": 1080,
+      "height": 1920,
+      "card": {
+        "source": "steve81uk/relic-forge/tools/cowsay-ng/cowsay_ng.py --card --svg",
+        "svg": "out/card.svg",
+        "svg_sha256": "3159dfc52089ee6c61f5cdc690ee45ee17a5c97ccbe738670d85db7249b8083d",
+        "punch_text": "CONSTELLATION 2026-12-22 KP 1.00 SHIZUKA 90.5BPM HAPPY RMX:f92b761bd871"
+      },
+      "provenance_sha256": "f92b761bd8715cddb2c0d886e4874879bd2a9b64922198f1aba48ae1238a7db8"
+    }
+  ]
+}

@@ -1,0 +1,77 @@
+name: Constellation Self-Building Loop
+
+on:
+  schedule:
+    # Run every 6 hours at quiet minutes
+    - cron: "17 */6 * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths-ignore:
+      - "state/**"
+      - "out/**"
+      - "README.md"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: constellation-loop
+  cancel-in-progress: false
+
+jobs:
+  build-and-verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout constellation
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Fetch pinned relicmix and relic-forge tools from sources.json
+        run: |
+          python3 - <<'PY'
+          import json, pathlib, urllib.request
+
+          sources = json.loads(pathlib.Path("sources.json").read_text(encoding="utf-8"))["repos"]
+          rmx_sha = sources["relicmix"]["sha"]
+          rf_sha = sources["relic-forge"]["sha"]
+
+          def fetch(repo, sha, src_path, dst_path):
+              url = f"https://raw.githubusercontent.com/{repo}/{sha}/{src_path}"
+              dst = pathlib.Path(dst_path)
+              dst.parent.mkdir(parents=True, exist_ok=True)
+              urllib.request.urlretrieve(url, dst)
+              print(f"Fetched {repo}@{sha[:7]}:{src_path} -> {dst}")
+
+          fetch(sources["relicmix"]["repo"], rmx_sha, "relicmix.py", ".vendor/relicmix/relicmix.py")
+          fetch(sources["relicmix"]["repo"], rmx_sha, "remix.py", ".vendor/relicmix/remix.py")
+          fetch(sources["relic-forge"]["repo"], rf_sha, "tools/cowsay-ng/cowsay_ng.py", ".vendor/relic-forge/cowsay_ng.py")
+          PY
+
+      - name: Generate and verify tonight's state (fail-closed on relicmix --verify)
+        run: |
+          python3 scripts/generate_state.py \
+            --root . \
+            --relicmix-dir .vendor/relicmix \
+            --relic-forge-dir .vendor/relic-forge
+
+      - name: Run self-tests (including fail-closed tamper test)
+        run: python3 tests/test_constellation.py
+
+      - name: Commit verified world artifacts [skip ci]
+        run: |
+          git config user.name "constellation-bot[bot]"
+          git config user.email "constellation-bot@users.noreply.github.com"
+          git add state/verified_state.json state/steady.json out/night_state.rmx out/bulletin.json out/night_reel.json out/card.svg out/card.txt
+          if git diff --cached --quiet; then
+            echo "No state changes to commit."
+            exit 0
+          fi
+          rmx_hash=$(python3 -c 'import json; print(json.load(open("state/verified_state.json"))["provenance"]["rmx_sha256"][:12])')
+          git commit -m "constellation: verified night state (${rmx_hash}) [skip ci]"
+          git push

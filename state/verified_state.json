@@ -1,0 +1,67 @@
+{
+  "schema": "constellation.verified-state/1",
+  "made": 1797966933,
+  "mood": "happy",
+  "stage": 2,
+  "wing_tempo_bpm": 94.5,
+  "wing_cycles": 0.984,
+  "aurora_intensity": 1.0,
+  "kp": {
+    "raw": 1.0,
+    "smoothed": 1.0,
+    "level": "quiet",
+    "storm": "G0",
+    "forecast_max_24h": 3.67
+  },
+  "ronin": {
+    "calm_raw": 89.0,
+    "calm_drifted": 89.0,
+    "tier": "Shizuka"
+  },
+  "song": {
+    "schema": "stemlab.song/1",
+    "title": "Sky Song (B major, 90.5 BPM)",
+    "bpm": 90.5,
+    "tonic": "B",
+    "mode": "major",
+    "round_trip": {
+      "match": true,
+      "bpm_delta": 0.0,
+      "key_match": true
+    }
+  },
+  "card": {
+    "schema": "relicforge.card/1",
+    "tool": "steve81uk/relic-forge/tools/cowsay-ng/cowsay_ng.py --card --svg",
+    "svg_path": "/workspace/constellation-build/out/card.svg",
+    "svg_sha256": "3159dfc52089ee6c61f5cdc690ee45ee17a5c97ccbe738670d85db7249b8083d",
+    "punch_text": "CONSTELLATION 2026-12-22 KP 1.00 SHIZUKA 90.5BPM HAPPY RMX:f92b761bd871"
+  },
+  "provenance": {
+    "verified": true,
+    "verifier": "steve81uk/relicmix/remix.py --verify",
+    "targets": [
+      "assembly",
+      "algol",
+      "lisp"
+    ],
+    "proofs": {
+      "assembly": {
+        "verified": true,
+        "remixed_sha256": "5bc792004b33ff8e1e2dc72dab4562a7e36847056e3236416fa7aadf552dcec7"
+      },
+      "algol": {
+        "verified": true,
+        "remixed_sha256": "f2aa2ffd62bf79d97236ba80e6796a3efe1c9acc73f0b9173f3783451a610da1"
+      },
+      "lisp": {
+        "verified": true,
+        "remixed_sha256": "e0c93bce4ba011da9fd67d821d933d15576a2068db53b95c48a0fa60e9c34e4d"
+      }
+    },
+    "rmx_sha256": "f92b761bd8715cddb2c0d886e4874879bd2a9b64922198f1aba48ae1238a7db8",
+    "checksum": 1780,
+    "report_line": "CONSTELLATION 100 2 1 1005 1780",
+    "sources_sha256": "eff0f43ab4abab2f33b53570dc51d4cb286dd16e21dd12cdc5c48f33128a612a"
+  }
+}
