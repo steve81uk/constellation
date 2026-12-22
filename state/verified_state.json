@@ -1,6 +1,6 @@
 {
   "schema": "constellation.verified-state/1",
-  "made": 1797982428,
+  "made": 1797982473,
   "mood": "happy",
   "stage": 2,
   "wing_tempo_bpm": 90.61,
@@ -33,7 +33,7 @@
   "card": {
     "schema": "relicforge.card/1",
     "tool": "steve81uk/relic-forge/tools/cowsay-ng/cowsay_ng.py --card --svg",
-    "svg_path": "/workspace/constellation-pass3/out/card.svg",
+    "svg_path": "/home/runner/work/constellation/constellation/out/card.svg",
     "svg_sha256": "884eb431b89ba68f263486be92c918ff6b5c5b6bf7042de2b92870054aff1649",
     "punch_text": "CONSTELLATION 2026-12-22 KP 0.63 SHIZUKA 88.1BPM HAPPY RMX:a730970586ed"
   },
