@@ -1,16 +1,19 @@
 # Constellation
 
-**Tonight's sky, played back.** Each day this build takes the last 24 hours of real space weather and turns it into a song. It then has the song analysed blind and punches the bulletin onto IBM cards. Every step runs code from a different repository, joined only through the contracts those repos publish.
+**One night, told by every repo.** Each day this build takes the real space weather and tells it as a six-chapter story on one page: the sky, its mood, a song written from it and heard blind, a city living through it, a punched-card record, and a game that flies on it. Every chapter runs code from a different repository, joined only through the contracts those repos publish.
 
-![The bulletin page](docs/preview.jpg)
+![The six-chapter page](docs/preview.jpg)
 
 | Step | Repository | Contract / output |
 |---|---|---|
 | sky | [yggdrasil-observatory](https://github.com/steve81uk/yggdrasil-observatory) | `feeds.js` → `digest.make_space` → `space.json` (`yggdrasil.space/1`), checked with Yggdrasil's own `check()` |
 | song | this repo, `sonify.py` | 24 h of wind, Bz and Kp → drums, bass and synth stems, plus a mix |
 | analysis | [stemlab](https://github.com/steve81uk/stemlab) | `app.song.build_song` → `song.json` (`stemlab.song/1`), checked with `validate_song` |
+| mood | [RoninHealthEngine](https://github.com/steve81uk/RoninHealthEngine) | the week's Kp as a calm score → Ronin's `DriftCalculator` (6 h up, 12 h down, hysteresis) → `mood.json` tier, via `mood.js` |
+| city | [zombie-apocalypse-sim](https://github.com/steve81uk/zombie-apocalypse-sim) | `apocalypse.py --space space.json --max-ticks 150` on central Cambridge → `city/city.mp4` + `city/city.json` |
 | cards | [relic-forge](https://github.com/steve81uk/relic-forge) | `cowsay_ng.card_svg`; each card is read back from its holes before it is saved |
-| page | this repo + stemlab's `song.html` | `index.html` and `bulletin.json`, with a sha256 for every input |
+| game | [neon-drifter](https://github.com/steve81uk/neon-drifter) | `drifter.html?space=space.json`: the game flies on the page's own sky |
+| page | this repo + stemlab's `song.html` | `index.html` and `bulletin.json` (`constellation.bulletin/2`): a sha256 for every file input, a commit for every repo checkout |
 
 **The round trip is the test.** The sky plants a tempo and key in the audio. StemLab has to hear the same tempo and key, or the build exits non-zero. A change in any repo that breaks the chain fails here first.
 
@@ -30,13 +33,17 @@ There is no vocal stem, and StemLab says so: the vocals channel is marked as est
 ## Run
 
 ```bash
-pip install -r requirements.txt            # plus ffmpeg for the small .ogg the page plays
-python constellation.py --out site         # fetch the pinned sources from GitHub
+pip install -r requirements.txt            # plus ffmpeg, and Node 20 for the mood chapter
+pip install geopandas osmnx matplotlib scipy networkx pandas "imageio[pyav]"   # city chapter
+python constellation.py --out site         # fetch the pinned sources from GitHub (about 2 minutes)
+python constellation.py --out site --no-city    # skip the city chapter
 python constellation.py --out site --local ..   # or read sibling checkouts
 python -m unittest discover -s tests
 ```
 
-`sources.json` pins a ref for each source repo. Today these are the open PR branches that add each contract: yggdrasil-observatory#1, stemlab#5 and relic-forge#2. Switch each one to `main` once its PR merges.
+`sources.json` pins a ref for each source repo. Today these are the open PR branches that add or fix each contract: yggdrasil-observatory#1, stemlab#5, relic-forge#2, RoninHealthEngine#1, zombie-apocalypse-sim#1 and neon-drifter#1. Switch each one to `main` once its PR merges.
+
+The city map comes from the OpenStreetMap API (not Overpass, which is often down); pass `--osm-file` to use a saved extract. The narration is written only from the numbers in the build, so it can't claim what didn't happen.
 
 The workflow builds daily and uploads `site/` as an artifact. Publishing to Pages is a separate decision; add a deploy step when you want it public.
 

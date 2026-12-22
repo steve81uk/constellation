@@ -1,11 +1,53 @@
 {
   "owner": "steve81uk",
-  "note": "refs point at the open PR branches that add each contract (yggdrasil-observatory#1 space.json digest, stemlab#5 song.json, relic-forge#2 punched cards); switch each to main once its PR merges",
+  "note": "refs point at the open PR branches that add or fix each contract (yggdrasil-observatory#1, stemlab#5, relic-forge#2, RoninHealthEngine#1, zombie-apocalypse-sim#1, neon-drifter#1, aurora-live#3); switch each to main once its PR merges",
   "sources": {
-    "yggdrasil_feeds": {"url": "https://steve81uk.github.io/yggdrasil-observatory/data/feeds.js", "path": "feeds.js"},
-    "yggdrasil_digest": {"repo": "yggdrasil-observatory", "ref": "claude/nice-ride-0tol78", "path": "digest.py"},
-    "stemlab_song": {"repo": "stemlab", "ref": "claude/nice-ride-0tol78", "path": "app/song.py"},
-    "stemlab_viewer": {"repo": "stemlab", "ref": "claude/nice-ride-0tol78", "path": "app/static/song.html"},
-    "relicforge_cowsay": {"repo": "relic-forge", "ref": "claude/nice-ride-0tol78", "path": "tools/cowsay-ng/cowsay_ng.py"}
+    "yggdrasil_feeds": {
+      "url": "https://steve81uk.github.io/yggdrasil-observatory/data/feeds.js",
+      "path": "feeds.js"
+    },
+    "yggdrasil_digest": {
+      "repo": "yggdrasil-observatory",
+      "ref": "claude/nice-ride-0tol78",
+      "path": "digest.py"
+    },
+    "stemlab_song": {
+      "repo": "stemlab",
+      "ref": "claude/nice-ride-0tol78",
+      "path": "app/song.py"
+    },
+    "stemlab_viewer": {
+      "repo": "stemlab",
+      "ref": "claude/nice-ride-0tol78",
+      "path": "app/static/song.html"
+    },
+    "relicforge_cowsay": {
+      "repo": "relic-forge",
+      "ref": "claude/nice-ride-0tol78",
+      "path": "tools/cowsay-ng/cowsay_ng.py"
+    },
+    "ronin": {
+      "repo": "RoninHealthEngine",
+      "ref": "claude/nice-ride-0tol78",
+      "checkout": true,
+      "local": "roninhealthengine"
+    },
+    "outbreak": {
+      "repo": "zombie-apocalypse-sim",
+      "ref": "claude/nice-ride-0tol78",
+      "checkout": true,
+      "local": "zombie-apocalypse-sim"
+    },
+    "drifter": {
+      "repo": "neon-drifter",
+      "ref": "claude/nice-ride-0tol78",
+      "path": "index.html"
+    },
+    "orrery": {
+      "repo": "aurora-live",
+      "ref": "claude/nice-ride-0tol78",
+      "checkout": true,
+      "local": "aurora-live"
+    }
   }
 }
