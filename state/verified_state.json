@@ -1,6 +1,6 @@
 {
   "schema": "constellation.verified-state/1",
-  "made": 1797979246,
+  "made": 1797979268,
   "mood": "happy",
   "stage": 2,
   "wing_tempo_bpm": 91.35,
@@ -65,6 +65,67 @@
     "sources_sha256": "78b804f5b5478f347fdd375c3c3d0d8be430c763c6bcc1cb1cb6bc7d107ab792"
   },
   "sidecars": {
-    "zombie": false
+    "zombie": true
+  },
+  "city": {
+    "city": "Cambridge",
+    "population": 500,
+    "ticks": 120,
+    "survivors": 313,
+    "panic_index": 0.213,
+    "curve": [
+      {
+        "tick": 0,
+        "survivors": 500
+      },
+      {
+        "tick": 10,
+        "survivors": 477
+      },
+      {
+        "tick": 20,
+        "survivors": 456
+      },
+      {
+        "tick": 30,
+        "survivors": 436
+      },
+      {
+        "tick": 40,
+        "survivors": 418
+      },
+      {
+        "tick": 50,
+        "survivors": 401
+      },
+      {
+        "tick": 60,
+        "survivors": 386
+      },
+      {
+        "tick": 70,
+        "survivors": 371
+      },
+      {
+        "tick": 80,
+        "survivors": 357
+      },
+      {
+        "tick": 90,
+        "survivors": 345
+      },
+      {
+        "tick": 100,
+        "survivors": 333
+      },
+      {
+        "tick": 110,
+        "survivors": 323
+      },
+      {
+        "tick": 120,
+        "survivors": 313
+      }
+    ]
   }
 }

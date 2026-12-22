@@ -1,6 +1,6 @@
 {
   "schema": "constellation.night-reel/1",
-  "made": 1797979246,
+  "made": 1797979268,
   "resolution": {
     "width": 1080,
     "height": 1920,
@@ -47,7 +47,7 @@
     "sources_sha256": "78b804f5b5478f347fdd375c3c3d0d8be430c763c6bcc1cb1cb6bc7d107ab792"
   },
   "sidecars": {
-    "zombie": false
+    "zombie": true
   },
   "frames": [
     {
@@ -69,6 +69,13 @@
           "intensity": 0.869,
           "palette": "happy",
           "curtain_speed": 1.617
+        },
+        "city_curve": {
+          "city": "Cambridge",
+          "population": 500,
+          "tick": 0,
+          "survivors": 500,
+          "panic_index": 0.213
         },
         "kp_dial": {
           "value": 0.0,
@@ -105,6 +112,13 @@
           "palette": "happy",
           "curtain_speed": 1.617
         },
+        "city_curve": {
+          "city": "Cambridge",
+          "population": 500,
+          "tick": 30,
+          "survivors": 436,
+          "panic_index": 0.213
+        },
         "kp_dial": {
           "value": 0.0,
           "smoothed": 0.7,
@@ -124,7 +138,7 @@
       "index": 2,
       "type": "scene",
       "section": "C",
-      "name": "Night Drift",
+      "name": "Cambridge Curve",
       "t_start": 27.781,
       "t_end": 44.043,
       "duration_s": 16.262,
@@ -139,6 +153,13 @@
           "intensity": 0.869,
           "palette": "happy",
           "curtain_speed": 1.617
+        },
+        "city_curve": {
+          "city": "Cambridge",
+          "population": 500,
+          "tick": 60,
+          "survivors": 386,
+          "panic_index": 0.213
         },
         "kp_dial": {
           "value": 0.0,
@@ -174,6 +195,13 @@
           "intensity": 0.869,
           "palette": "happy",
           "curtain_speed": 1.617
+        },
+        "city_curve": {
+          "city": "Cambridge",
+          "population": 500,
+          "tick": 90,
+          "survivors": 345,
+          "panic_index": 0.213
         },
         "kp_dial": {
           "value": 0.0,

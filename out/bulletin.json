@@ -1,6 +1,6 @@
 {
   "schema": "constellation.bulletin/2",
-  "made": 1797979246,
+  "made": 1797979268,
   "kp": {
     "now": 0.0,
     "smoothed": 0.7,
@@ -32,6 +32,11 @@
     ]
   },
   "sidecars": {
-    "zombie": false
+    "zombie": true
+  },
+  "city": {
+    "survivors": 313,
+    "population": 500,
+    "ticks": 120
   }
 }
