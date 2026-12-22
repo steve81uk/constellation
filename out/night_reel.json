@@ -1,6 +1,6 @@
 {
   "schema": "constellation.night-reel/1",
-  "made": 1797977937,
+  "made": 1797978403,
   "resolution": {
     "width": 1080,
     "height": 1920,
@@ -8,8 +8,8 @@
   },
   "clock": {
     "schema": "stemlab.song/1",
-    "title": "Sky Song (A major, 88.75 BPM)",
-    "bpm": 88.75,
+    "title": "Sky Song (A major, 88.68 BPM)",
+    "bpm": 88.68,
     "key": "A major",
     "duration_s": 60.0,
     "beat_count": 88
@@ -30,21 +30,21 @@
     "proofs": {
       "assembly": {
         "verified": true,
-        "remixed_sha256": "c8b9aa759946c2c766988a67f2cd8c69a84be86cb1c534350283136a5e993d09"
+        "remixed_sha256": "f23a3b203c6e4e95d1ddee145191ee055f535f495d9604defa4d09ddbc260313"
       },
       "algol": {
         "verified": true,
-        "remixed_sha256": "27197826c763d51f56b7d5a7d705d3333c516ff4537d776cafb2654ad7dd1149"
+        "remixed_sha256": "8dd935e3fbbe643ba783f047886c88d445920f6a3c6157fa16581b17ec99890c"
       },
       "lisp": {
         "verified": true,
-        "remixed_sha256": "67ceb815e7bd46874e6dcf730c59c983246deea3ef3ba80170040f229a4eff34"
+        "remixed_sha256": "a49bc5168a8e071e71d99f9dce271689aafba810180edf2866fc8bd5ba66514a"
       }
     },
-    "rmx_sha256": "2f1ff6e5369fcb2136d77fce7c0edbbc2ab78918b9deb6263a5f297db6e0381c",
-    "checksum": 1547,
-    "report_line": "CONSTELLATION 73 2 1 961 1547",
-    "sources_sha256": "7cf6faee4d1a6dd73118bdc466a0b05c999b7ed4a9d52b94bd58e5cd2cced992"
+    "rmx_sha256": "69d477858ea908bd099e7f33fc56521d11568b1269f54d44724d3c17544698b1",
+    "checksum": 1538,
+    "report_line": "CONSTELLATION 72 2 1 959 1538",
+    "sources_sha256": "6bab4e917f3e7a331857063ea529f2b53f5c6d0be3ef8b65f857dfa4c2c945ed"
   },
   "frames": [
     {
@@ -53,8 +53,8 @@
       "section": "A",
       "name": "Sky Awakening",
       "t_start": 0.0,
-      "t_end": 12.169,
-      "duration_s": 12.169,
+      "t_end": 12.179,
+      "duration_s": 12.179,
       "beat_index": 0,
       "energy": 0.308,
       "width": 1080,
@@ -62,29 +62,29 @@
       "layers": {
         "aurora": {
           "kp": 0.0,
-          "kp_smoothed": 0.73,
-          "intensity": 0.905,
+          "kp_smoothed": 0.72,
+          "intensity": 0.893,
           "palette": "happy",
-          "curtain_speed": 1.667
+          "curtain_speed": 1.65
         },
         "city_curve": {
           "city": "Cambridge",
           "population": 500,
           "tick": 0,
           "survivors": 500,
-          "panic_index": 0.216
+          "panic_index": 0.215
         },
         "kp_dial": {
           "value": 0.0,
-          "smoothed": 0.73,
+          "smoothed": 0.72,
           "storm_scale": "G0",
           "ronin_tier": "Shizuka",
-          "needle_deg": -100.5
+          "needle_deg": -100.8
         },
         "dragonfly_wing_phase": {
           "mood": "happy",
           "stage": 2,
-          "wing_tempo_bpm": 91.67,
+          "wing_tempo_bpm": 91.56,
           "phase_rad": 0.0
         }
       }
@@ -94,9 +94,9 @@
       "type": "scene",
       "section": "B",
       "name": "Solar Wind Drift",
-      "t_start": 12.169,
-      "t_end": 27.718,
-      "duration_s": 15.549,
+      "t_start": 12.179,
+      "t_end": 27.74,
+      "duration_s": 15.561,
       "beat_index": 18,
       "energy": 0.508,
       "width": 1080,
@@ -104,29 +104,29 @@
       "layers": {
         "aurora": {
           "kp": 0.0,
-          "kp_smoothed": 0.73,
-          "intensity": 0.905,
+          "kp_smoothed": 0.72,
+          "intensity": 0.893,
           "palette": "happy",
-          "curtain_speed": 1.667
+          "curtain_speed": 1.65
         },
         "city_curve": {
           "city": "Cambridge",
           "population": 500,
           "tick": 30,
           "survivors": 436,
-          "panic_index": 0.216
+          "panic_index": 0.215
         },
         "kp_dial": {
           "value": 0.0,
-          "smoothed": 0.73,
+          "smoothed": 0.72,
           "storm_scale": "G0",
           "ronin_tier": "Shizuka",
-          "needle_deg": -100.5
+          "needle_deg": -100.8
         },
         "dragonfly_wing_phase": {
           "mood": "happy",
           "stage": 2,
-          "wing_tempo_bpm": 91.67,
+          "wing_tempo_bpm": 91.56,
           "phase_rad": 3.1416
         }
       }
@@ -136,39 +136,39 @@
       "type": "scene",
       "section": "C",
       "name": "Cambridge Curve",
-      "t_start": 27.718,
-      "t_end": 43.944,
-      "duration_s": 16.226,
+      "t_start": 27.74,
+      "t_end": 43.978,
+      "duration_s": 16.238,
       "beat_index": 41,
-      "energy": 0.651,
+      "energy": 0.65,
       "width": 1080,
       "height": 1920,
       "layers": {
         "aurora": {
           "kp": 0.0,
-          "kp_smoothed": 0.73,
-          "intensity": 0.905,
+          "kp_smoothed": 0.72,
+          "intensity": 0.893,
           "palette": "happy",
-          "curtain_speed": 1.667
+          "curtain_speed": 1.65
         },
         "city_curve": {
           "city": "Cambridge",
           "population": 500,
           "tick": 60,
           "survivors": 385,
-          "panic_index": 0.216
+          "panic_index": 0.215
         },
         "kp_dial": {
           "value": 0.0,
-          "smoothed": 0.73,
+          "smoothed": 0.72,
           "storm_scale": "G0",
           "ronin_tier": "Shizuka",
-          "needle_deg": -100.5
+          "needle_deg": -100.8
         },
         "dragonfly_wing_phase": {
           "mood": "happy",
           "stage": 2,
-          "wing_tempo_bpm": 91.67,
+          "wing_tempo_bpm": 91.56,
           "phase_rad": 1.5708
         }
       }
@@ -178,9 +178,9 @@
       "type": "scene",
       "section": "B",
       "name": "Aurora Crest",
-      "t_start": 43.944,
-      "t_end": 54.085,
-      "duration_s": 10.141,
+      "t_start": 43.978,
+      "t_end": 54.127,
+      "duration_s": 10.149,
       "beat_index": 65,
       "energy": 0.558,
       "width": 1080,
@@ -188,29 +188,29 @@
       "layers": {
         "aurora": {
           "kp": 0.0,
-          "kp_smoothed": 0.73,
-          "intensity": 0.905,
+          "kp_smoothed": 0.72,
+          "intensity": 0.893,
           "palette": "happy",
-          "curtain_speed": 1.667
+          "curtain_speed": 1.65
         },
         "city_curve": {
           "city": "Cambridge",
           "population": 500,
           "tick": 90,
           "survivors": 345,
-          "panic_index": 0.216
+          "panic_index": 0.215
         },
         "kp_dial": {
           "value": 0.0,
-          "smoothed": 0.73,
+          "smoothed": 0.72,
           "storm_scale": "G0",
           "ronin_tier": "Shizuka",
-          "needle_deg": -100.5
+          "needle_deg": -100.8
         },
         "dragonfly_wing_phase": {
           "mood": "happy",
           "stage": 2,
-          "wing_tempo_bpm": 91.67,
+          "wing_tempo_bpm": 91.56,
           "phase_rad": 1.5708
         }
       }
@@ -220,19 +220,19 @@
       "type": "end_card",
       "section": "D",
       "name": "Punched Card",
-      "t_start": 54.085,
+      "t_start": 54.127,
       "t_end": 60.0,
-      "duration_s": 5.915,
+      "duration_s": 5.873,
       "beat_index": 80,
       "width": 1080,
       "height": 1920,
       "card": {
         "source": "steve81uk/relic-forge/tools/cowsay-ng/cowsay_ng.py --card --svg",
         "svg": "out/card.svg",
-        "svg_sha256": "1d93a3743479f3bf09eb9849ace47d0d9d6c25ed69353ec04d8e598dc58f245a",
-        "punch_text": "CONSTELLATION 2026-12-22 KP 0.73 SHIZUKA 88.8BPM HAPPY RMX:2f1ff6e5369f"
+        "svg_sha256": "724495b7a9d1a073d03cf08802e35b28d836b0115f2d45fe08473c3179e0b369",
+        "punch_text": "CONSTELLATION 2026-12-22 KP 0.72 SHIZUKA 88.7BPM HAPPY RMX:69d477858ea9"
       },
-      "provenance_sha256": "2f1ff6e5369fcb2136d77fce7c0edbbc2ab78918b9deb6263a5f297db6e0381c"
+      "provenance_sha256": "69d477858ea908bd099e7f33fc56521d11568b1269f54d44724d3c17544698b1"
     }
   ]
 }
