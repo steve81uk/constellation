@@ -48,7 +48,7 @@
       "pr": 5,
       "ref": "main",
       "target_ref": "main",
-      "sha": "7bb36804e6e34b07404d4aa4f7116009b9831dd8",
+      "sha": "01c37fcc28760f9f9e6e8ef99bfc251a431a1862",
       "contract": "stemlab.song/1",
       "entry": "app/song.py"
     },
