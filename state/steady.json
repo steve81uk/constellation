@@ -1,10 +1,10 @@
 {
-  "t": 1797977547,
+  "t": 1797977937,
   "raw": 0.0,
-  "kp": 0.74,
+  "kp": 0.73,
   "level": "quiet",
   "since": 1797966933,
-  "ronin_raw": 91.86,
-  "ronin_drifted": 89.64,
+  "ronin_raw": 91.97,
+  "ronin_drifted": 89.67,
   "ronin_tier": "Shizuka"
 }
