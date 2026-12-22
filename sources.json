@@ -1,6 +1,6 @@
 {
   "owner": "steve81uk",
-  "note": "refs point at the open PR branches that add or fix each contract (yggdrasil-observatory#1, stemlab#5, relic-forge#2, RoninHealthEngine#1, zombie-apocalypse-sim#1, neon-drifter#1, aurora-live#3); switch each to main once its PR merges",
+  "note": "refs point at main for every repo whose contract PR has merged. Two stay on PR branches until they merge: stemlab (stemlab#7, tempo level) and aurora-live (aurora-live#3)",
   "sources": {
     "yggdrasil_feeds": {
       "url": "https://steve81uk.github.io/yggdrasil-observatory/data/feeds.js",
@@ -8,39 +8,39 @@
     },
     "yggdrasil_digest": {
       "repo": "yggdrasil-observatory",
-      "ref": "claude/nice-ride-0tol78",
+      "ref": "main",
       "path": "digest.py"
     },
     "stemlab_song": {
       "repo": "stemlab",
-      "ref": "claude/nice-ride-0tol78",
+      "ref": "claude/tempo-level-179798158513731",
       "path": "app/song.py"
     },
     "stemlab_viewer": {
       "repo": "stemlab",
-      "ref": "claude/nice-ride-0tol78",
+      "ref": "claude/tempo-level-179798158513731",
       "path": "app/static/song.html"
     },
     "relicforge_cowsay": {
       "repo": "relic-forge",
-      "ref": "claude/nice-ride-0tol78",
+      "ref": "main",
       "path": "tools/cowsay-ng/cowsay_ng.py"
     },
     "ronin": {
       "repo": "RoninHealthEngine",
-      "ref": "claude/nice-ride-0tol78",
+      "ref": "main",
       "checkout": true,
       "local": "roninhealthengine"
     },
     "outbreak": {
       "repo": "zombie-apocalypse-sim",
-      "ref": "claude/nice-ride-0tol78",
+      "ref": "main",
       "checkout": true,
       "local": "zombie-apocalypse-sim"
     },
     "drifter": {
       "repo": "neon-drifter",
-      "ref": "claude/nice-ride-0tol78",
+      "ref": "main",
       "path": "index.html"
     },
     "orrery": {
