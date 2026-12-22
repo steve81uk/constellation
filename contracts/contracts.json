@@ -1,6 +1,6 @@
 {
   "schema": "constellation.contracts/1",
-  "privacy_rule": "World data (sky, song clock, city curve, punched card, verified state) is public. Personal data (location, sleep, movement, Telegram chat, glyph history) stays exclusively inside chrono-quine's encrypted vault.gpg sealed with the STATE_KEY GitHub Actions secret.",
+  "privacy_rule": "World data (sky, song clock, city curve (only when the optional city sidecar is on), punched card, verified state) is public. Personal data (location, sleep, movement, Telegram chat, glyph history) stays exclusively inside chrono-quine's encrypted vault.gpg sealed with the STATE_KEY GitHub Actions secret.",
   "contracts": {
     "sky_snapshot": {
       "schema": "yggdrasil.space/1",
@@ -100,7 +100,9 @@
         "kp",
         "ronin",
         "song",
-        "provenance"
+        "provenance",
+        "sidecars",
+        "city (only when sidecar zombie is on)"
       ]
     },
     "bulletin": {
@@ -112,7 +114,8 @@
         "kp",
         "song",
         "mood",
-        "city",
+        "city (only when sidecar zombie is on)",
+        "sidecars",
         "provenance"
       ]
     },
@@ -122,7 +125,39 @@
         1080,
         1920
       ],
-      "description": "First-slice vertical 60s reel descriptor: song sections cut on beats with aurora from Kp, Cambridge city curve, Kp dial, dragonfly wing phase, ending on Relic Forge IBM punched card."
+      "description": "First-slice vertical 60s reel descriptor: song sections cut on beats with aurora from Kp, Kp dial, dragonfly wing phase, ending on Relic Forge IBM punched card. The Cambridge city_curve layer appears only when the optional zombie sidecar is on."
+    },
+    "city_sidecar": {
+      "schema": "city.curve/1",
+      "producer": "steve81uk/zombie-apocalypse-sim",
+      "optional": true,
+      "enabled_by_default": false,
+      "flag": "sidecars.zombie"
+    }
+  },
+  "core_repos": [
+    "yggdrasil-observatory",
+    "RoninHealthEngine",
+    "stemlab",
+    "relic-forge",
+    "neon-drifter",
+    "relicmix",
+    "chrono-quine"
+  ],
+  "optional_sidecars": {
+    "zombie": {
+      "repo": "steve81uk/zombie-apocalypse-sim",
+      "contract": "city.curve/1",
+      "optional": true,
+      "enabled_by_default": false,
+      "enable_with": [
+        "--with-sidecar zombie",
+        "--enable-city-sidecar",
+        "CONSTELLATION_ENABLE_CITY_SIDECAR=1",
+        "workflow_dispatch input enable_city_sidecar=true"
+      ],
+      "when_off": "No city / Cambridge outbreak data is written. state/verified_state.json, out/bulletin.json, bulletin.json and out/night_reel.json carry \"sidecars\": {\"zombie\": false}; the \"city\" key and every \"city_curve\" layer are omitted. chrono-quine/glue/sky.sh already skips its Cambridge line when .city is absent.",
+      "when_on": "The Cambridge curve is written as before: \"city\" in the bulletin and verified state, \"city_curve\" in each Night Reel scene frame, and \"sidecars\": {\"zombie\": true}."
     }
   }
 }

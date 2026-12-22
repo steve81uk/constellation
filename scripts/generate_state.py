@@ -13,6 +13,10 @@ IBM 80-column end card via relic-forge, and writes:
   - out/night_reel.json        (constellation.night-reel/1) -> 1080x1920 beat-cut frame descriptors
   - out/card.svg & out/card.txt (Relic Forge IBM punched card)
 
+The zombie-apocalypse-sim city sidecar is OPTIONAL and OFF by default. Turn it on with
+--with-sidecar zombie (or --enable-city-sidecar), or CONSTELLATION_ENABLE_CITY_SIDECAR=1.
+When off, no city / Cambridge outbreak data is written and every output says "sidecars": {"zombie": false}.
+
 Zero external dependencies (Python 3 standard library only).
 Privacy rule: world data only. Personal data never enters this pipeline.
 """
@@ -43,6 +47,8 @@ DEFAULT_NOAA_KP_URL = "https://services.swpc.noaa.gov/products/noaa-planetary-k-
 STORM_SCALE = [(9.0, "G5"), (8.0, "G4"), (7.0, "G3"), (6.0, "G2"), (5.0, "G1"), (0.0, "G0")]
 MOOD_NAMES = {0: "calm", 1: "happy", 2: "stormy", 3: "rainy"}
 VERIFY_TARGETS = ("assembly", "algol", "lisp")
+SIDECAR_ENV = "CONSTELLATION_ENABLE_CITY_SIDECAR"
+KNOWN_SIDECARS = ("zombie", "city")  # "city" is an alias for the zombie-apocalypse-sim sidecar
 
 
 def sha256_bytes(data: bytes) -> str:
@@ -211,7 +217,8 @@ def ronin_kp_drift(raw_kp: float, prev: dict[str, Any] | None, now_epoch: int) -
     }
 
 
-def load_or_synthesize_song(song_file: str | None, kp_smooth: float, wind_kms: float, bz_nt: float) -> dict[str, Any]:
+def load_or_synthesize_song(song_file: str | None, kp_smooth: float, wind_kms: float, bz_nt: float,
+                           city_sidecar: bool = False) -> dict[str, Any]:
     """Load a StemLab stemlab.song/1 JSON, or synthesize a deterministic 60s Sky Song clock."""
     if song_file and Path(song_file).is_file():
         data = json.loads(Path(song_file).read_text(encoding="utf-8"))
@@ -234,7 +241,7 @@ def load_or_synthesize_song(song_file: str | None, kp_smooth: float, wind_kms: f
     sections = [
         {"label": "A", "name": "Sky Awakening", "start": 0.0, "end": 12.0, "energy": round(min(1.0, 0.25 + kp_smooth * 0.08), 3)},
         {"label": "B", "name": "Solar Wind Drift", "start": 12.0, "end": 28.0, "energy": round(min(1.0, 0.45 + kp_smooth * 0.08), 3)},
-        {"label": "C", "name": "Cambridge Curve", "start": 28.0, "end": 44.0, "energy": round(min(1.0, 0.60 + kp_smooth * 0.07), 3)},
+        {"label": "C", "name": "Cambridge Curve" if city_sidecar else "Night Drift", "start": 28.0, "end": 44.0, "energy": round(min(1.0, 0.60 + kp_smooth * 0.07), 3)},
         {"label": "B", "name": "Aurora Crest", "start": 44.0, "end": 54.0, "energy": round(min(1.0, 0.50 + kp_smooth * 0.08), 3)},
         {"label": "D", "name": "Punched Card", "start": 54.0, "end": 60.0, "energy": 0.20},
     ]
@@ -458,7 +465,7 @@ def punch_end_card(message: str, out_svg: Path, out_txt: Path, relic_forge_dir: 
 def build_night_reel(
     song: dict[str, Any],
     steady: dict[str, Any],
-    city: dict[str, Any],
+    city: dict[str, Any] | None,
     verified_state: dict[str, Any],
     card_meta: dict[str, Any],
 ) -> dict[str, Any]:
@@ -469,7 +476,7 @@ def build_night_reel(
     bpm = float((song.get("tempo") or {}).get("bpm") or 96.0)
     kp_s = float(steady["kp"])
     aurora_int = float(verified_state["aurora_intensity"])
-    curve = city["curve"]
+    curve = city["curve"] if city else None
 
     frames: list[dict[str, Any]] = []
     for idx, sec in enumerate(sections):
@@ -486,7 +493,7 @@ def build_night_reel(
 
         beat_idx = sum(1 for b in beats if b <= t0_snap)
         is_end = idx == len(sections) - 1 and sec.get("name") == "Punched Card"
-        curve_pt = curve[min(len(curve) - 1, int((idx / max(1, len(sections) - 1)) * (len(curve) - 1)))]
+        curve_pt = curve[min(len(curve) - 1, int((idx / max(1, len(sections) - 1)) * (len(curve) - 1)))] if curve else None
 
         if is_end:
             frames.append({
@@ -509,7 +516,7 @@ def build_night_reel(
                 "provenance_sha256": verified_state["provenance"]["rmx_sha256"],
             })
         else:
-            frames.append({
+            scene = {
                 "index": idx,
                 "type": "scene",
                 "section": sec.get("label", "A"),
@@ -529,13 +536,6 @@ def build_night_reel(
                         "palette": verified_state["mood"],
                         "curtain_speed": round(0.4 + aurora_int * 1.4, 3),
                     },
-                    "city_curve": {
-                        "city": city["city"],
-                        "population": city["population"],
-                        "tick": curve_pt["tick"],
-                        "survivors": curve_pt["survivors"],
-                        "panic_index": city["panic_index"],
-                    },
                     "kp_dial": {
                         "value": steady["raw"],
                         "smoothed": kp_s,
@@ -550,7 +550,17 @@ def build_night_reel(
                         "phase_rad": round((beat_idx % 4) * (math.pi / 2.0), 4),
                     },
                 },
-            })
+            }
+            if city and curve_pt:  # optional zombie-apocalypse-sim sidecar only
+                layers = scene["layers"]
+                scene["layers"] = {"aurora": layers["aurora"], "city_curve": {
+                    "city": city["city"],
+                    "population": city["population"],
+                    "tick": curve_pt["tick"],
+                    "survivors": curve_pt["survivors"],
+                    "panic_index": city["panic_index"],
+                }, "kp_dial": layers["kp_dial"], "dragonfly_wing_phase": layers["dragonfly_wing_phase"]}
+            frames.append(scene)
 
     # Guarantee an end_card frame even if external song.json didn't name one "Punched Card"
     if not frames or frames[-1]["type"] != "end_card":
@@ -593,6 +603,7 @@ def build_night_reel(
             "deterministic_descriptor": True,
         },
         "provenance": verified_state["provenance"],
+        "sidecars": {"zombie": bool(city)},
         "frames": frames,
     }
 
@@ -608,7 +619,19 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--relic-forge-dir", default=None, help="Optional directory containing relic-forge cowsay_ng.py")
     p.add_argument("--moments", type=int, default=240, help="Public growth milestone count (default 240 -> stage 2)")
     p.add_argument("--now", type=int, default=None, help="Override Unix epoch seconds for deterministic runs")
+    p.add_argument("--with-sidecar", "--enable-city-sidecar", action="append", nargs="?", const="zombie",
+                   default=[], metavar="zombie",
+                   dest="sidecars",
+                   help="Opt in to an optional sidecar: 'zombie' (alias 'city') = zombie-apocalypse-sim Cambridge "
+                        "city curve. Off by default. --enable-city-sidecar on its own also enables it.")
     args = p.parse_args(argv)
+
+    wanted = [s.lower() for s in args.sidecars]
+    unknown = [s for s in wanted if s not in KNOWN_SIDECARS]
+    if unknown:
+        raise ValueError(f"unknown sidecar {unknown}; known sidecars: zombie")
+    env_on = os.environ.get(SIDECAR_ENV, "").strip().lower() in ("1", "true", "yes", "on")
+    city_sidecar = bool(wanted) or env_on
 
     root = Path(args.root).resolve()
     state_dir = root / "state"
@@ -627,7 +650,7 @@ def main(argv: list[str] | None = None) -> int:
     prev_steady = json.loads(steady_path.read_text(encoding="utf-8")) if steady_path.is_file() else None
     steady = ronin_kp_drift(kp_raw, prev_steady, now_epoch)
 
-    song = load_or_synthesize_song(args.song, steady["kp"], wind_kms, bz_nt)
+    song = load_or_synthesize_song(args.song, steady["kp"], wind_kms, bz_nt, city_sidecar)
     bpm = float((song.get("tempo") or {}).get("bpm") or 96.0)
 
     # Emit polyglot .rmx program into a temp file first, then verify fail-closed before touching outputs
@@ -664,7 +687,8 @@ def main(argv: list[str] | None = None) -> int:
     wing_cycles = round(max(0.5, min(3.0, wing_tempo_bpm / 96.0)), 3)
     aurora_intensity = round(max(0.0, min(1.0, expected["AURORARAW"] / 990.0)), 3)
 
-    city = simulate_city_curve(steady["kp"])
+    city = simulate_city_curve(steady["kp"]) if city_sidecar else None
+    sidecars = {"zombie": city_sidecar}
     date_label = dt.datetime.fromtimestamp(now_epoch, tz=dt.timezone.utc).strftime("%Y-%m-%d")
     card_msg = (
         f"CONSTELLATION {date_label} KP {steady['kp']:.2f} {steady['ronin_tier'].upper()} "
@@ -711,7 +735,10 @@ def main(argv: list[str] | None = None) -> int:
         },
         "card": card_meta,
         "provenance": provenance,
+        "sidecars": sidecars,
     }
+    if city:
+        verified_state["city"] = {k: city[k] for k in ("city", "population", "ticks", "survivors", "panic_index", "curve")}
 
     bulletin = {
         "schema": "constellation.bulletin/2",
@@ -733,17 +760,19 @@ def main(argv: list[str] | None = None) -> int:
             "drifted": steady["ronin_drifted"],
             "glyphwake_mood": mood,
         },
-        "city": {
-            "survivors": city["survivors"],
-            "population": city["population"],
-            "ticks": city["ticks"],
-        },
         "provenance": {
             "verified": provenance["verified"],
             "rmx_sha256": provenance["rmx_sha256"],
             "targets": provenance["targets"],
         },
+        "sidecars": sidecars,
     }
+    if city:  # chrono-quine/glue/sky.sh only adds the Cambridge line when .city is present
+        bulletin["city"] = {
+            "survivors": city["survivors"],
+            "population": city["population"],
+            "ticks": city["ticks"],
+        }
 
     night_reel = build_night_reel(song, steady, city, verified_state, card_meta)
 
@@ -759,7 +788,7 @@ def main(argv: list[str] | None = None) -> int:
     print(
         f"VERIFIED constellation state: mood={mood} stage={stage} kp={steady['kp']} "
         f"tier={steady['ronin_tier']} wing_bpm={wing_tempo_bpm} rmx={provenance['rmx_sha256'][:12]} "
-        f"reel_frames={len(night_reel['frames'])}"
+        f"reel_frames={len(night_reel['frames'])} city_sidecar={'on' if city_sidecar else 'off'}"
     )
     return 0
 

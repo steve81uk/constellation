@@ -1,13 +1,21 @@
 {
   "schema": "constellation.sources/1",
   "updated_at": "2026-12-22T22:26:00Z",
-  "note": "All 8 repos pinned to main merge commits as of 2026-12-22.",
+  "note": "Core: 7 repos pinned to main merge commits as of 2026-12-22. zombie-apocalypse-sim is an optional opt-in sidecar (see sidecars), off by default.",
+  "core": [
+    "yggdrasil-observatory",
+    "RoninHealthEngine",
+    "stemlab",
+    "relic-forge",
+    "neon-drifter",
+    "relicmix",
+    "chrono-quine"
+  ],
   "merge_order": [
     "yggdrasil-observatory#1",
     "stemlab#5",
     "relic-forge#2",
     "RoninHealthEngine#1",
-    "zombie-apocalypse-sim#1",
     "neon-drifter#1",
     "relicmix#1",
     "chrono-quine#1"
@@ -43,15 +51,6 @@
       "sha": "7bb36804e6e34b07404d4aa4f7116009b9831dd8",
       "contract": "stemlab.song/1",
       "entry": "app/song.py"
-    },
-    "zombie-apocalypse-sim": {
-      "repo": "steve81uk/zombie-apocalypse-sim",
-      "chapter": "IV. City",
-      "pr": 1,
-      "ref": "main",
-      "target_ref": "main",
-      "sha": "6aeaed7a4a165b754a22e90c03d5e5948530758f",
-      "contract": "city.curve/1"
     },
     "relic-forge": {
       "repo": "steve81uk/relic-forge",
@@ -92,6 +91,20 @@
       "contract": "constellation.bulletin/2",
       "consumer": "glue/dragonfly.js",
       "vault_secret": "STATE_KEY"
+    }
+  },
+  "sidecars": {
+    "zombie-apocalypse-sim": {
+      "repo": "steve81uk/zombie-apocalypse-sim",
+      "chapter": "IV. City",
+      "pr": 1,
+      "ref": "main",
+      "target_ref": "main",
+      "sha": "6aeaed7a4a165b754a22e90c03d5e5948530758f",
+      "contract": "city.curve/1",
+      "optional": true,
+      "enabled_by_default": false,
+      "enable_with": "--with-sidecar zombie (or CONSTELLATION_ENABLE_CITY_SIDECAR=1)"
     }
   }
 }

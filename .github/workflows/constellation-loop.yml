@@ -5,6 +5,11 @@ on:
     # Run every 6 hours at quiet minutes
     - cron: "17 */6 * * *"
   workflow_dispatch:
+    inputs:
+      enable_city_sidecar:
+        description: "Opt in to the optional zombie-apocalypse-sim city sidecar (Cambridge outbreak curve). Off by default."
+        type: boolean
+        default: false
   push:
     branches: [main]
     paths-ignore:
@@ -54,13 +59,24 @@ jobs:
           PY
 
       - name: Generate and verify tonight's state (fail-closed on relicmix --verify)
+        env:
+          # Scheduled and push runs keep the optional city sidecar OFF; only a manual run can switch it on
+          ENABLE_CITY_SIDECAR: ${{ github.event_name == 'workflow_dispatch' && inputs.enable_city_sidecar || false }}
         run: |
+          sidecar_args=()
+          if [ "$ENABLE_CITY_SIDECAR" = "true" ]; then
+            sidecar_args=(--with-sidecar zombie)
+            echo "Optional zombie-apocalypse-sim city sidecar: ON (manual opt-in)"
+          else
+            echo "Optional zombie-apocalypse-sim city sidecar: off (default)"
+          fi
           python3 scripts/generate_state.py \
             --root . \
             --relicmix-dir .vendor/relicmix \
-            --relic-forge-dir .vendor/relic-forge
+            --relic-forge-dir .vendor/relic-forge \
+            ${sidecar_args[@]:+"${sidecar_args[@]}"}
 
-      - name: Run self-tests (including fail-closed tamper test)
+      - name: Run self-tests (sidecar off/on, fail-closed tamper test)
         run: python3 tests/test_constellation.py
 
       - name: Commit verified world artifacts [skip ci]

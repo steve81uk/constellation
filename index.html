@@ -67,12 +67,12 @@
         <h2>III. Song — StemLab Temporal Clock</h2>
         <div class="metrics" id="songMetrics"></div>
       </article>
-      <article class="card">
-        <h2>IV. City — Cambridge Outbreak Curve</h2>
+      <article class="card" id="cityChapter" hidden>
+        <h2>IV. City — Cambridge Outbreak Curve <span class="badge" style="margin-left:.4rem">optional sidecar</span></h2>
         <div class="metrics" id="cityMetrics"></div>
       </article>
       <article class="card">
-        <h2>V. Record — Relic Forge IBM 80-Column Card</h2>
+        <h2 id="recordHeading">IV. Record — Relic Forge IBM 80-Column Card</h2>
         <div class="punch-wrap"><img id="cardImg" src="out/card.svg" alt="Relic Forge IBM punched card"></div>
       </article>
       <article class="card">
@@ -118,6 +118,7 @@
   };
 
   let reel = null, frameIdx = 0, playing = true, tick = 0, lastSwitch = performance.now();
+  let cityOn = false;  // optional zombie-apocalypse-sim sidecar, off unless the loaded JSON enables it
 
   function renderFrame() {
     if (!reel || !reel.frames || !reel.frames.length) return;
@@ -207,19 +208,21 @@
     ctx.font = '11px ui-monospace, monospace';
     ctx.fillText('GLYPHWAKE · ' + df.mood.toUpperCase() + ' · ' + df.wing_tempo_bpm + ' BPM', cx, 462);
 
-    // City curve bar
-    const city = L.city_curve || { city: 'Cambridge', survivors: 400, population: 500, panic_index: 0.2 };
-    const pct = Math.max(0, Math.min(1, city.survivors / Math.max(1, city.population)));
-    ctx.textAlign = 'left';
-    ctx.fillStyle = '#e6ecf8';
-    ctx.font = '12px ui-monospace, monospace';
-    ctx.fillText(city.city.toUpperCase() + ' SURVIVORS: ' + city.survivors + '/' + city.population, 24, 535);
-    ctx.fillStyle = 'rgba(255,255,255,0.12)';
-    ctx.fillRect(24, 548, W - 48, 14);
-    ctx.fillStyle = pal[2];
-    ctx.fillRect(24, 548, (W - 48) * pct, 14);
-    ctx.fillStyle = '#8ea0c6';
-    ctx.fillText('PANIC INDEX ' + city.panic_index + ' · TICK ' + city.tick, 24, 582);
+    // City curve bar: only when the optional zombie-apocalypse-sim sidecar is on and this frame carries it
+    const city = L.city_curve;
+    if (cityOn && city) {
+      const pct = Math.max(0, Math.min(1, city.survivors / Math.max(1, city.population)));
+      ctx.textAlign = 'left';
+      ctx.fillStyle = '#e6ecf8';
+      ctx.font = '12px ui-monospace, monospace';
+      ctx.fillText(city.city.toUpperCase() + ' SURVIVORS: ' + city.survivors + '/' + city.population, 24, 535);
+      ctx.fillStyle = 'rgba(255,255,255,0.12)';
+      ctx.fillRect(24, 548, W - 48, 14);
+      ctx.fillStyle = pal[2];
+      ctx.fillRect(24, 548, (W - 48) * pct, 14);
+      ctx.fillStyle = '#8ea0c6';
+      ctx.fillText('PANIC INDEX ' + city.panic_index + ' · TICK ' + city.tick, 24, 582);
+    }
   }
 
   function loop(now) {
@@ -262,10 +265,17 @@
       metric('Round Trip', vs.song.round_trip && vs.song.round_trip.match ? 'Match' : 'Check') +
       metric('Beat Count', nr.clock.beat_count);
 
-    $('cityMetrics').innerHTML =
-      metric('City', 'Cambridge') +
-      metric('Survivors', bul.city.survivors + ' / ' + bul.city.population) +
-      metric('Ticks', bul.city.ticks);
+    cityOn = !!((vs.sidecars && vs.sidecars.zombie) || (bul.sidecars && bul.sidecars.zombie) || (nr.sidecars && nr.sidecars.zombie))
+      && !!(bul.city || vs.city);
+    if (cityOn) {
+      const c = bul.city || vs.city;
+      $('cityMetrics').innerHTML =
+        metric('City', c.city || 'Cambridge') +
+        metric('Survivors', c.survivors + ' / ' + c.population) +
+        metric('Ticks', c.ticks);
+      $('cityChapter').hidden = false;
+      $('recordHeading').textContent = 'V. Record — Relic Forge IBM 80-Column Card';
+    }
 
     $('provBlock').innerHTML =
       'verifier: ' + vs.provenance.verifier + '<br>' +
