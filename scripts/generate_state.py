@@ -39,8 +39,13 @@ import urllib.request
 from pathlib import Path
 from typing import Any
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import render_reel
+
 UA = {"User-Agent": "constellation/1.0 (github.com/steve81uk/constellation)", "Accept-Encoding": "gzip"}
 DEFAULT_SPACE_URL = "https://steve81uk.github.io/yggdrasil-observatory/data/space.json"
+DEFAULT_NEON_DRIFTER_URL = "https://steve81uk.github.io/neon-drifter/"
+DEFAULT_PUBLIC_SPACE_URL = "https://steve81uk.github.io/constellation/space.json"
 DEFAULT_FEEDS_URL = "https://steve81uk.github.io/yggdrasil-observatory/data/feeds.js"
 DEFAULT_NOAA_KP_URL = "https://services.swpc.noaa.gov/products/noaa-planetary-k-index.json"
 
@@ -608,6 +613,88 @@ def build_night_reel(
     }
 
 
+def build_wolf_shot_list(
+    song: dict[str, Any],
+    night_reel: dict[str, Any],
+    verified_state: dict[str, Any],
+    now_epoch: int,
+) -> dict[str, Any]:
+    """Generate a Wolf Engine (wolf-engine/scene@0.1) shot list from song.json + Night Reel."""
+    bpm = float((song.get("tempo") or {}).get("bpm") or 96.0)
+    duration = float(song.get("duration") or 60.0)
+    rmx_hex = verified_state["provenance"]["rmx_sha256"]
+    seed = int(rmx_hex[:8], 16)
+    frames = night_reel.get("frames") or []
+
+    events: list[dict[str, Any]] = []
+    shots: list[dict[str, Any]] = []
+    for fr in frames:
+        t0 = float(fr.get("t_start", 0.0))
+        t1 = float(fr.get("t_end", t0 + 4.0))
+        shot_id = f"shot_{int(fr.get('index', len(shots))):02d}"
+        ev_name = "end_card" if fr.get("type") == "end_card" else f"section_{fr.get('section', 'A')}"
+        events.append({
+            "t": round(t0, 3),
+            "name": ev_name,
+            "payload": {
+                "shot_id": shot_id,
+                "name": fr.get("name"),
+                "beat_index": fr.get("beat_index", 0),
+                "mood": verified_state["mood"],
+            },
+        })
+        shots.append({
+            "id": shot_id,
+            "section": fr.get("section"),
+            "name": fr.get("name"),
+            "type": fr.get("type"),
+            "t_start": round(t0, 3),
+            "t_end": round(t1, 3),
+            "duration_s": round(max(0.5, t1 - t0), 3),
+            "beat_index": fr.get("beat_index", 0),
+            "camera": "end_card_static" if fr.get("type") == "end_card" else "aurora_drift_push",
+            "frame_svg": f"out/frames/frame_{int(fr.get('index', len(shots))):03d}.svg",
+        })
+
+    for b_idx, db in enumerate((song.get("downbeats") or [])[:64]):
+        events.append({"t": round(float(db), 3), "name": "downbeat", "payload": {"bar": b_idx + 1}})
+    events.sort(key=lambda e: (e["t"], e["name"]))
+
+    entities = [
+        {"id": "aurora_sky", "kind": "environment", "mood": verified_state["mood"], "kp_smoothed": verified_state["kp"]["smoothed"]},
+        {"id": "kp_dial", "kind": "hud_gauge", "ronin_tier": verified_state["ronin"]["tier"]},
+        {"id": "glyphwake_dragonfly", "kind": "companion", "stage": verified_state["stage"], "wing_tempo_bpm": verified_state["wing_tempo_bpm"]},
+        {"id": "relic_forge_card", "kind": "end_card", "svg": "out/card.svg"},
+    ]
+    if verified_state.get("sidecars", {}).get("zombie"):
+        entities.append({"id": "city_curve", "kind": "sidecar_overlay", "repo": "steve81uk/zombie-apocalypse-sim"})
+
+    return {
+        "schema": "wolf-engine/scene@0.1",
+        "id": f"constellation_{now_epoch}",
+        "title": f"Constellation Night Reel ({song.get('title', 'Sky Song')})",
+        "duration": duration,
+        "fps": 30,
+        "simHz": 120,
+        "seed": seed,
+        "resolution": {"width": 1080, "height": 1920},
+        "style": {"id": "constellation-night-reel"},
+        "audio": {
+            "file": (song.get("source") or {}).get("file", "sky_song.ogg"),
+            "bpm": bpm,
+            "manifest": "out/night_reel.json",
+        },
+        "entities": entities,
+        "events": events,
+        "shots": shots,
+        "provenance": {
+            "verified": verified_state["provenance"]["verified"],
+            "rmx_sha256": rmx_hex,
+        },
+        "sidecars": verified_state.get("sidecars", {"zombie": False}),
+    }
+
+
 def main(argv: list[str] | None = None) -> int:
     p = argparse.ArgumentParser(description="Constellation self-building verified state generator")
     p.add_argument("--root", default=".", help="Repository root directory")
@@ -734,6 +821,7 @@ def main(argv: list[str] | None = None) -> int:
             "round_trip": song.get("round_trip") or {"match": True},
         },
         "card": card_meta,
+        "neon_drifter_url": f"{DEFAULT_NEON_DRIFTER_URL}?space={DEFAULT_PUBLIC_SPACE_URL}",
         "provenance": provenance,
         "sidecars": sidecars,
     }
@@ -760,6 +848,7 @@ def main(argv: list[str] | None = None) -> int:
             "drifted": steady["ronin_drifted"],
             "glyphwake_mood": mood,
         },
+        "neon_drifter_url": f"{DEFAULT_NEON_DRIFTER_URL}?space={DEFAULT_PUBLIC_SPACE_URL}",
         "provenance": {
             "verified": provenance["verified"],
             "rmx_sha256": provenance["rmx_sha256"],
@@ -776,6 +865,19 @@ def main(argv: list[str] | None = None) -> int:
 
     night_reel = build_night_reel(song, steady, city, verified_state, card_meta)
 
+    # Night Reel repeatability gate: render 1080x1920 SVGs twice and fail closed on any byte diff
+    repeat_ok, rendered_frames = render_reel.render_and_verify(night_reel, out_dir / "frames")
+    night_reel["gates"]["identical_two_renders"] = repeat_ok
+    night_reel["rendered_frames"] = rendered_frames
+    verified_state["provenance"]["reel_identical_two_renders"] = repeat_ok
+    verified_state["provenance"]["reel_frame_sha256s"] = [f["sha256"] for f in rendered_frames]
+
+    shot_list = build_wolf_shot_list(song, night_reel, verified_state, now_epoch)
+
+    space_txt = json.dumps(sky, indent=2) + "\n"
+    (out_dir / "space.json").write_text(space_txt, encoding="utf-8")
+    (root / "space.json").write_text(space_txt, encoding="utf-8")
+
     steady_path.write_text(json.dumps(steady, indent=2) + "\n", encoding="utf-8")
     (state_dir / "verified_state.json").write_text(json.dumps(verified_state, indent=2) + "\n", encoding="utf-8")
     bul_txt = json.dumps(bulletin, indent=2) + "\n"
@@ -784,6 +886,7 @@ def main(argv: list[str] | None = None) -> int:
     if (out_dir / "card.svg").is_file():
         (root / "card.svg").write_text((out_dir / "card.svg").read_text(encoding="utf-8"), encoding="utf-8")
     (out_dir / "night_reel.json").write_text(json.dumps(night_reel, indent=2) + "\n", encoding="utf-8")
+    (out_dir / "shot_list.json").write_text(json.dumps(shot_list, indent=2) + "\n", encoding="utf-8")
 
     print(
         f"VERIFIED constellation state: mood={mood} stage={stage} kp={steady['kp']} "

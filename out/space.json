@@ -1,0 +1,59 @@
+{
+  "schema": "yggdrasil.space/1",
+  "made": 1797975693,
+  "source": "https://steve81uk.github.io/yggdrasil-observatory/data/feeds.js",
+  "kp": {
+    "now": 0.67,
+    "at": "2026-12-22T18:00",
+    "forecast_max_24h": 3.33,
+    "storm": "G0",
+    "storm_forecast": "G0",
+    "nowcast": 0.0,
+    "nowcast_at": "2026-12-22T21:30"
+  },
+  "wind": {
+    "speed_kms": 316.2,
+    "density_cc": 1.14,
+    "at": "2026-12-22T21:30"
+  },
+  "mag": {
+    "bt_nt": 2.76,
+    "bz_nt": -0.4,
+    "at": "2026-12-22T21:30"
+  },
+  "xray": {
+    "flux": 4.389296748286142e-07,
+    "class": "B4.4",
+    "at": "2026-12-22T21:36"
+  },
+  "aurora": {
+    "max_pct": 20,
+    "here_pct": 1,
+    "loc": [
+      51.4769,
+      -0.0005
+    ],
+    "at": "2026-12-22T22:54:00Z"
+  },
+  "sunspots": {
+    "month": "2026-11",
+    "number": 67.0
+  },
+  "quakes": {
+    "count": 360,
+    "count_m5": 31,
+    "biggest": {
+      "mag": 7.1,
+      "place": "East of Hokkaido, Japan",
+      "lat": 44.0264,
+      "lon": 147.6085,
+      "depth_km": 79.744
+    }
+  },
+  "neo": {
+    "name": "2026 YP",
+    "date": "2026-Dec-27 10:05",
+    "lunar_distances": 1.41,
+    "km_s": 2.32
+  }
+}

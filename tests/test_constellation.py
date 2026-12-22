@@ -71,6 +71,19 @@ def test_quiet_and_storm_hysteresis() -> None:
         assert reel["resolution"]["width"] == 1080 and reel["resolution"]["height"] == 1920
         assert reel["frames"][-1]["type"] == "end_card"
         assert (t / "out" / "card.svg").is_file()
+        assert reel["gates"]["identical_two_renders"] is True
+        assert len(reel["rendered_frames"]) == len(reel["frames"])
+        import hashlib
+        for rf in reel["rendered_frames"]:
+            fp = t / rf["path"]
+            assert fp.is_file()
+            assert hashlib.sha256(fp.read_bytes()).hexdigest() == rf["sha256"]
+        assert (t / "space.json").is_file() and (t / "out" / "space.json").is_file()
+        assert "neon-drifter/?space=" in vs["neon_drifter_url"]
+        sl = json.loads((t / "out" / "shot_list.json").read_text(encoding="utf-8"))
+        assert sl["schema"] == "wolf-engine/scene@0.1"
+        assert sl["resolution"] == {"width": 1080, "height": 1920}
+        assert len(sl["shots"]) == len(reel["frames"]) and len(sl["events"]) >= len(reel["frames"])
         for i in range(1, len(reel["frames"])):
             assert reel["frames"][i]["t_start"] >= reel["frames"][i - 1]["t_start"]
 
@@ -107,7 +120,7 @@ def _city_leaks(root: Path) -> list[str]:
     """Return public output files that mention city-sidecar data while the sidecar is off."""
     leaks = []
     for rel in ("state/verified_state.json", "out/bulletin.json", "bulletin.json", "out/night_reel.json",
-                "out/night_state.rmx", "out/card.txt"):
+                "out/shot_list.json", "out/night_state.rmx", "out/card.txt"):
         f = root / rel
         if not f.is_file():
             continue

@@ -76,7 +76,16 @@
         <div class="punch-wrap"><img id="cardImg" src="out/card.svg" alt="Relic Forge IBM punched card"></div>
       </article>
       <article class="card">
-        <h2>Gate — Relicmix Multi-Era Provenance</h2>
+        <h2 id="flyHeading">V. Fly It — Neon Drifter</h2>
+        <p class="subtitle" style="margin-top:0">Launch Neon Drifter on this exact night&#39;s verified sky snapshot (<code>?space=space.json</code>), or inspect the Wolf Engine shot list.</p>
+        <div class="reel-controls" style="justify-content:flex-start;margin-top:0.5rem">
+          <a id="flyBtn" href="https://steve81uk.github.io/neon-drifter/?space=https://steve81uk.github.io/constellation/space.json" target="_blank" rel="noopener"><button type="button">Fly tonight&#39;s sky in Neon Drifter →</button></a>
+          <a href="out/shot_list.json"><button type="button">Wolf Engine shot_list.json</button></a>
+          <a href="out/frames/frame_000.svg"><button type="button">Frame 000 SVG (1080×1920)</button></a>
+        </div>
+      </article>
+      <article class="card">
+        <h2>Gate — Relicmix Provenance &amp; Repeatability</h2>
         <div class="mono" id="provBlock"></div>
       </article>
     </section>
@@ -103,7 +112,7 @@
 
   <footer>
     <span>World data public · Personal state sealed in <a href="https://github.com/steve81uk/chrono-quine">chrono-quine</a> vault (STATE_KEY)</span>
-    <span><a href="bulletin.json">bulletin.json</a> · <a href="state/verified_state.json">verified_state.json</a> · <a href="out/night_reel.json">night_reel.json</a> · <a href="sources.json">sources.json</a></span>
+    <span><a href="bulletin.json">bulletin.json</a> · <a href="space.json">space.json</a> · <a href="out/shot_list.json">shot_list.json</a> · <a href="state/verified_state.json">verified_state.json</a> · <a href="out/night_reel.json">night_reel.json</a> · <a href="sources.json">sources.json</a></span>
   </footer>
 </main>
 <script>
@@ -275,13 +284,16 @@
         metric('Ticks', c.ticks);
       $('cityChapter').hidden = false;
       $('recordHeading').textContent = 'V. Record — Relic Forge IBM 80-Column Card';
+      $('flyHeading').textContent = 'VI. Fly It — Neon Drifter';
     }
+    if (vs.neon_drifter_url && $('flyBtn')) $('flyBtn').href = vs.neon_drifter_url;
 
     $('provBlock').innerHTML =
       'verifier: ' + vs.provenance.verifier + '<br>' +
       'targets: ' + vs.provenance.targets.join(', ') + '<br>' +
       'rmx_sha256: ' + vs.provenance.rmx_sha256 + '<br>' +
-      'checksum: ' + vs.provenance.checksum;
+      'checksum: ' + vs.provenance.checksum + '<br>' +
+      'night_reel two-render gate: ' + (nr.gates && nr.gates.identical_two_renders ? 'PASS (byte-identical 1080x1920 SVGs)' : 'pending');
 
     const tabs = $('frameTabs');
     nr.frames.forEach((f, idx) => {

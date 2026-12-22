@@ -30,6 +30,9 @@ Constellation ties together the observatory, health drift engine, temporal song 
     |-- state/steady.json          (Ronin smoothed Kp state for next cycle)
     |-- out/bulletin.json          (constellation.bulletin/2)       -> chrono-quine glue/sky.sh
     |-- out/night_reel.json        (constellation.night-reel/1)     -> 1080x1920 beat-cut frame descriptors
+    |-- out/frames/frame_*.svg     (deterministic 1080x1920 SVGs, verified identical across 2 renders)
+    |-- out/shot_list.json         (wolf-engine/scene@0.1)          -> beat-cut shot list for the-wolf-engine
+    |-- space.json                 (yggdrasil.space/1)              -> live ?space= snapshot for neon-drifter
     `-- out/card.svg / card.txt    (relic-forge IBM 80-col punched card)
 ```
 

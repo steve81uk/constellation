@@ -125,7 +125,8 @@
         1080,
         1920
       ],
-      "description": "First-slice vertical 60s reel descriptor: song sections cut on beats with aurora from Kp, Kp dial, dragonfly wing phase, ending on Relic Forge IBM punched card. The Cambridge city_curve layer appears only when the optional zombie sidecar is on."
+      "description": "First-slice vertical 60s reel descriptor: song sections cut on beats with aurora from Kp, Kp dial, dragonfly wing phase, ending on Relic Forge IBM punched card. The Cambridge city_curve layer appears only when the optional zombie sidecar is on.",
+      "repeatability_gate": "scripts/render_reel.py renders all 1080x1920 SVGs twice independently and fails closed if any frame SHA-256 differs."
     },
     "city_sidecar": {
       "schema": "city.curve/1",
@@ -133,6 +134,18 @@
       "optional": true,
       "enabled_by_default": false,
       "flag": "sidecars.zombie"
+    },
+    "wolf_shot_list": {
+      "schema": "wolf-engine/scene@0.1",
+      "producer": "steve81uk/constellation",
+      "consumer": "steve81uk/the-wolf-engine",
+      "file": "out/shot_list.json",
+      "description": "Beat-aligned shot list and downbeat events derived from stemlab.song/1 and out/night_reel.json."
+    },
+    "neon_drifter_bridge": {
+      "schema": "yggdrasil.space/1",
+      "file": "space.json",
+      "url_template": "https://steve81uk.github.io/neon-drifter/?space=https://steve81uk.github.io/constellation/space.json"
     }
   },
   "core_repos": [
