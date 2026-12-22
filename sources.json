@@ -1,7 +1,7 @@
 {
   "schema": "constellation.sources/1",
-  "updated_at": "2026-12-22T00:00:00Z",
-  "note": "Pinned to open PR branches (claude/nice-ride-0tol78) as of 2026-12-22. After merging the PRs in order, switch each ref to 'main' and refresh sha.",
+  "updated_at": "2026-12-22T22:10:00Z",
+  "note": "4 of 8 repos repinned to main merge commits as of 2026-12-22. Remaining repos stay on claude/nice-ride-0tol78 until merged; then switch each ref to 'main' and refresh sha.",
   "merge_order": [
     "yggdrasil-observatory#1",
     "stemlab#5",
@@ -17,9 +17,9 @@
       "repo": "steve81uk/yggdrasil-observatory",
       "chapter": "I. Sky",
       "pr": 1,
-      "ref": "claude/nice-ride-0tol78",
+      "ref": "main",
       "target_ref": "main",
-      "sha": "ab5aeed4b0ef76c18455f0779143ec1d2a97b1fb",
+      "sha": "0e085d546cdc817e994485304d732ce66dfe9ba4",
       "contract": "yggdrasil.space/1",
       "feeds_url": "https://steve81uk.github.io/yggdrasil-observatory/data/feeds.js",
       "space_url": "https://steve81uk.github.io/yggdrasil-observatory/data/space.json"
@@ -28,9 +28,9 @@
       "repo": "steve81uk/RoninHealthEngine",
       "chapter": "II. Mood",
       "pr": 1,
-      "ref": "claude/nice-ride-0tol78",
+      "ref": "main",
       "target_ref": "main",
-      "sha": "997bfff32a7c92a658284ff86b48bbd5811aea86",
+      "sha": "6a7c0863472df570d14bebd19d6712fedf5686dd",
       "contract": "ronin.drift/1",
       "entry": "src/engine/drift.ts"
     },
@@ -38,9 +38,9 @@
       "repo": "steve81uk/stemlab",
       "chapter": "III. Song",
       "pr": 5,
-      "ref": "claude/nice-ride-0tol78",
+      "ref": "main",
       "target_ref": "main",
-      "sha": "bf2ea2d96a031ba6903e468bbb301731ec57929c",
+      "sha": "7bb36804e6e34b07404d4aa4f7116009b9831dd8",
       "contract": "stemlab.song/1",
       "entry": "app/song.py"
     },
@@ -57,9 +57,9 @@
       "repo": "steve81uk/relic-forge",
       "chapter": "V. Record",
       "pr": 2,
-      "ref": "claude/nice-ride-0tol78",
+      "ref": "main",
       "target_ref": "main",
-      "sha": "b68134c6085284da9ab7981c4a49fbf8de98540f",
+      "sha": "e428878a6181de07ce432328ba130adafc4f47dc",
       "contract": "relicforge.card/1",
       "entry": "tools/cowsay-ng/cowsay_ng.py"
     },
