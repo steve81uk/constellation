@@ -1,7 +1,7 @@
 {
   "schema": "constellation.sources/1",
-  "updated_at": "2026-12-22T22:10:00Z",
-  "note": "4 of 8 repos repinned to main merge commits as of 2026-12-22. Remaining repos stay on claude/nice-ride-0tol78 until merged; then switch each ref to 'main' and refresh sha.",
+  "updated_at": "2026-12-22T22:26:00Z",
+  "note": "All 8 repos pinned to main merge commits as of 2026-12-22.",
   "merge_order": [
     "yggdrasil-observatory#1",
     "stemlab#5",
@@ -48,9 +48,9 @@
       "repo": "steve81uk/zombie-apocalypse-sim",
       "chapter": "IV. City",
       "pr": 1,
-      "ref": "claude/nice-ride-0tol78",
+      "ref": "main",
       "target_ref": "main",
-      "sha": "bd51b8729b19aeae455d1bbf2508b828ae7df723",
+      "sha": "6aeaed7a4a165b754a22e90c03d5e5948530758f",
       "contract": "city.curve/1"
     },
     "relic-forge": {
@@ -67,18 +67,18 @@
       "repo": "steve81uk/neon-drifter",
       "chapter": "VI. Fly it",
       "pr": 1,
-      "ref": "claude/nice-ride-0tol78",
+      "ref": "main",
       "target_ref": "main",
-      "sha": "efb1b7474e7727d476199c9b114366faf4e76478",
+      "sha": "e6c2329e8f9c77748093479f42493375e3e1a412",
       "contract": "neondrifter.space/1"
     },
     "relicmix": {
       "repo": "steve81uk/relicmix",
       "chapter": "Gate. Provenance",
       "pr": 1,
-      "ref": "claude/nice-ride-0tol78",
+      "ref": "main",
       "target_ref": "main",
-      "sha": "d698480074230933257801d1062bfd121c711129",
+      "sha": "f6eea9687d91d073a36d69b3386c668cf18047ee",
       "contract": "relicmix.verify/1",
       "entry": "remix.py"
     },
@@ -86,9 +86,9 @@
       "repo": "steve81uk/chrono-quine",
       "chapter": "Companion. Glyphwake",
       "pr": 1,
-      "ref": "claude/nice-ride-0tol78",
+      "ref": "main",
       "target_ref": "main",
-      "sha": "2e00b15374f6f301e98f51e1a372c08278d32fb9",
+      "sha": "efcea0e2a07a43de296adb586a6631e1d3613bed",
       "contract": "constellation.bulletin/2",
       "consumer": "glue/dragonfly.js",
       "vault_secret": "STATE_KEY"
