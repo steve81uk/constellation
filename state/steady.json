@@ -1,10 +1,10 @@
 {
-  "t": 1798033239,
-  "raw": 1.33,
-  "kp": 1.31,
+  "t": 1798066364,
+  "raw": 3.0,
+  "kp": 3.0,
   "level": "quiet",
   "since": 1797966933,
-  "ronin_raw": 85.59,
-  "ronin_drifted": 91.16,
-  "ronin_tier": "Shizuka"
+  "ronin_raw": 67.0,
+  "ronin_drifted": 81.2,
+  "ronin_tier": "Konton"
 }
