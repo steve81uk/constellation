@@ -1,7 +1,7 @@
 {
   "schema": "constellation.sources/1",
-  "updated_at": "2026-12-22T22:26:00Z",
-  "note": "Core: 7 repos pinned to main merge commits as of 2026-12-22. zombie-apocalypse-sim is an optional opt-in sidecar (see sidecars), off by default.",
+  "updated_at": "2026-12-23T08:25:00Z",
+  "note": "Core: 7 repos pinned to main commits as of 2026-12-23 (including stemlab#7 and chrono-quine#2 + feat/constellation-verified-state). zombie-apocalypse-sim is an optional opt-in sidecar (see sidecars), off by default.",
   "core": [
     "yggdrasil-observatory",
     "RoninHealthEngine",
@@ -48,7 +48,7 @@
       "pr": 5,
       "ref": "main",
       "target_ref": "main",
-      "sha": "01c37fcc28760f9f9e6e8ef99bfc251a431a1862",
+      "sha": "ebb9b0406cc15abaa0cd1ff39c8eac7e2dfd61fe",
       "contract": "stemlab.song/1",
       "entry": "app/song.py"
     },
@@ -87,7 +87,7 @@
       "pr": 1,
       "ref": "main",
       "target_ref": "main",
-      "sha": "efcea0e2a07a43de296adb586a6631e1d3613bed",
+      "sha": "32e9ff69f359f9aa4958049daba951f91a14fd6c",
       "contract": "constellation.bulletin/2",
       "consumer": "glue/dragonfly.js",
       "vault_secret": "STATE_KEY"
