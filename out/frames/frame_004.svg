@@ -3,9 +3,9 @@
   <rect width="1080" height="1920" fill="url(#bg)"/>
   <text x="540" y="520" text-anchor="middle" font-family="monospace" font-size="34" fill="#5ef2c0" letter-spacing="6">RELIC FORGE END CARD</text>
   <rect x="90" y="600" width="900" height="400" rx="18" fill="#efdcae" stroke="#8a7445" stroke-width="5"/>
-  <text x="130" y="690" font-family="monospace" font-size="22" fill="#3a2f18">CONSTELLATION 2026-12-22 KP 0.63 SHIZUKA 88.1BPM HAPPY</text>
-  <text x="130" y="735" font-family="monospace" font-size="22" fill="#3a2f18"> RMX:a730970586ed</text>
+  <text x="130" y="690" font-family="monospace" font-size="22" fill="#3a2f18">CONSTELLATION 2026-12-23 KP 0.47 SHIZUKA 87.1BPM HAPPY</text>
+  <text x="130" y="735" font-family="monospace" font-size="22" fill="#3a2f18"> RMX:2dc3291ccf31</text>
   <text x="130" y="950" font-family="monospace" font-size="20" fill="#6b5830">CONSTELLATION IBM 80-COL RECORD</text>
-  <text x="540" y="1120" text-anchor="middle" font-family="monospace" font-size="26" fill="#c7d4f0">RMX SHA-256: a730970586ed13adb46c67e9</text>
+  <text x="540" y="1120" text-anchor="middle" font-family="monospace" font-size="26" fill="#c7d4f0">RMX SHA-256: 2dc3291ccf31f0cbf81142fe</text>
   <text x="540" y="1180" text-anchor="middle" font-family="monospace" font-size="22" fill="#8ea0c6">VERIFIED FAIL-CLOSED BY RELICMIX</text>
 </svg>
