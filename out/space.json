@@ -1,53 +1,53 @@
 {
   "schema": "yggdrasil.space/1",
-  "made": 1798191173,
+  "made": 1798235739,
   "source": "https://steve81uk.github.io/yggdrasil-observatory/data/feeds.js",
   "kp": {
-    "now": 3.33,
-    "at": "2026-12-25T06:00",
-    "forecast_max_24h": 4.0,
+    "now": 2.33,
+    "at": "2026-12-25T18:00",
+    "forecast_max_24h": 4.67,
     "storm": "G0",
     "storm_forecast": "G0",
-    "nowcast": 1.33,
-    "nowcast_at": "2026-12-25T09:30"
+    "nowcast": 2.33,
+    "nowcast_at": "2026-12-25T21:50"
   },
   "wind": {
-    "speed_kms": 614.3,
-    "density_cc": 1.7,
-    "at": "2026-12-25T09:20"
+    "speed_kms": 576.2,
+    "density_cc": 0.94,
+    "at": "2026-12-25T21:50"
   },
   "mag": {
-    "bt_nt": 5.14,
-    "bz_nt": -3.9,
-    "at": "2026-12-25T09:20"
+    "bt_nt": 3.69,
+    "bz_nt": -2.48,
+    "at": "2026-12-25T21:50"
   },
   "xray": {
-    "flux": 2.4590664793322503e-07,
-    "class": "B2.5",
-    "at": "2026-12-25T09:27"
+    "flux": 5.422162416834908e-07,
+    "class": "B5.4",
+    "at": "2026-12-25T21:51"
   },
   "aurora": {
-    "max_pct": 44,
+    "max_pct": 39,
     "here_pct": 1,
     "loc": [
       51.4769,
       -0.0005
     ],
-    "at": "2026-12-25T10:12:00Z"
+    "at": "2026-12-25T22:33:00Z"
   },
   "sunspots": {
     "month": "2026-11",
     "number": 67.0
   },
   "quakes": {
-    "count": 347,
+    "count": 365,
     "count_m5": 33,
     "biggest": {
-      "mag": 7.1,
-      "place": "East of Hokkaido, Japan",
-      "lat": 44.0264,
-      "lon": 147.6085,
-      "depth_km": 79.744
+      "mag": 5.8,
+      "place": "South Sandwich Islands region",
+      "lat": -60.9289,
+      "lon": -23.2279,
+      "depth_km": 10
     }
   },
   "neo": {
