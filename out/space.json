@@ -1,46 +1,46 @@
 {
   "schema": "yggdrasil.space/1",
-  "made": 1798150413,
+  "made": 1798166502,
   "source": "https://steve81uk.github.io/yggdrasil-observatory/data/feeds.js",
   "kp": {
-    "now": 5.67,
-    "at": "2026-12-24T18:00",
+    "now": 3.67,
+    "at": "2026-12-24T21:00",
     "forecast_max_24h": 4.67,
-    "storm": "G1",
+    "storm": "G0",
     "storm_forecast": "G0",
     "nowcast": 3.0,
-    "nowcast_at": "2026-12-24T22:10"
+    "nowcast_at": "2026-12-25T02:30"
   },
   "wind": {
-    "speed_kms": 619.9,
-    "density_cc": 1.82,
-    "at": "2026-12-24T22:00"
+    "speed_kms": 662.7,
+    "density_cc": 2.36,
+    "at": "2026-12-25T02:30"
   },
   "mag": {
-    "bt_nt": 5.67,
-    "bz_nt": 2.61,
-    "at": "2026-12-24T22:00"
+    "bt_nt": 6.23,
+    "bz_nt": 0.39,
+    "at": "2026-12-25T02:30"
   },
   "xray": {
-    "flux": 3.601690821142256e-07,
-    "class": "B3.6",
-    "at": "2026-12-24T22:08"
+    "flux": 2.861717121049878e-07,
+    "class": "B2.9",
+    "at": "2026-12-25T02:37"
   },
   "aurora": {
-    "max_pct": 13,
+    "max_pct": 26,
     "here_pct": 1,
     "loc": [
       51.4769,
       -0.0005
     ],
-    "at": "2026-12-24T22:49:00Z"
+    "at": "2026-12-25T03:13:00Z"
   },
   "sunspots": {
     "month": "2026-11",
     "number": 67.0
   },
   "quakes": {
-    "count": 353,
+    "count": 352,
     "count_m5": 36,
     "biggest": {
       "mag": 7.1,
