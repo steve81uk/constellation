@@ -1,47 +1,47 @@
 {
   "schema": "yggdrasil.space/1",
-  "made": 1798275156,
+  "made": 1798314277,
   "source": "https://steve81uk.github.io/yggdrasil-observatory/data/feeds.js",
   "kp": {
-    "now": 1.0,
-    "at": "2026-12-26T03:00",
+    "now": 1.33,
+    "at": "2026-12-26T15:00",
     "forecast_max_24h": 3.67,
     "storm": "G0",
     "storm_forecast": "G0",
-    "nowcast": 1.33,
-    "nowcast_at": "2026-12-26T08:40"
+    "nowcast": 2.0,
+    "nowcast_at": "2026-12-26T19:30"
   },
   "wind": {
-    "speed_kms": 468.9,
-    "density_cc": 1.62,
-    "at": "2026-12-26T08:40"
+    "speed_kms": 406.9,
+    "density_cc": 1.76,
+    "at": "2026-12-26T19:40"
   },
   "mag": {
-    "bt_nt": 2.84,
-    "bz_nt": -0.14,
-    "at": "2026-12-26T08:40"
+    "bt_nt": 4.98,
+    "bz_nt": 1.18,
+    "at": "2026-12-26T19:30"
   },
   "xray": {
-    "flux": 1.0461104693604284e-06,
-    "class": "C1.0",
-    "at": "2026-12-26T08:49"
+    "flux": 4.360663581337576e-07,
+    "class": "B4.4",
+    "at": "2026-12-26T19:39"
   },
   "aurora": {
-    "max_pct": 20,
+    "max_pct": 28,
     "here_pct": 1,
     "loc": [
       51.4769,
       -0.0005
     ],
-    "at": "2026-12-26T09:43:00Z"
+    "at": "2026-12-26T20:41:00Z"
   },
   "sunspots": {
     "month": "2026-11",
     "number": 67.0
   },
   "quakes": {
-    "count": 371,
-    "count_m5": 27,
+    "count": 361,
+    "count_m5": 29,
     "biggest": {
       "mag": 5.8,
       "place": "South Sandwich Islands region",
