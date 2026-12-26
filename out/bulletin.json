@@ -1,15 +1,15 @@
 {
   "schema": "constellation.bulletin/2",
-  "made": 1798238992,
+  "made": 1798263982,
   "kp": {
-    "now": 2.33,
-    "smoothed": 2.33,
+    "now": 1.0,
+    "smoothed": 1.6,
     "storm": "G0",
-    "forecast_max_24h": 4.67
+    "forecast_max_24h": 4.0
   },
   "song": {
-    "bpm": 108.19,
-    "tonic": "B",
+    "bpm": 101.26,
+    "tonic": "F",
     "mode": "major",
     "round_trip": {
       "match": true,
@@ -19,13 +19,13 @@
   },
   "mood": {
     "tier": "Konton",
-    "drifted": 73.67,
+    "drifted": 78.48,
     "glyphwake_mood": "happy"
   },
   "neon_drifter_url": "https://steve81uk.github.io/neon-drifter/?space=https://steve81uk.github.io/constellation/space.json",
   "provenance": {
     "verified": true,
-    "rmx_sha256": "9b98e95e36029d852b777c4ea729e6d68dfed1f2382e8bed053baa83a24f67dc",
+    "rmx_sha256": "93e093012321d7b44129f90aa743aded303f8675ec6982c4c15ac591c9aec094",
     "targets": [
       "assembly",
       "algol",

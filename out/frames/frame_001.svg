@@ -6,12 +6,12 @@
   <polyline fill="none" stroke="#ffd166" stroke-opacity="0.57" stroke-width="26" points="0,468.5 36,445.6 72,427.1 108,413.9 144,406.5 180,405.3 216,410.4 252,421.5 288,438.1 324,459.5 360,484.6 396,512.2 432,541.2 468,570.1 504,597.6 540,622.4 576,643.4 612,659.6 648,670.3 684,674.8 720,673.1 756,665.3 792,651.6 828,632.7 864,609.5 900,583.1 936,554.7 972,525.6 1008,497.1 1044,470.7 1080,447.5"/>
   <polyline fill="none" stroke="#ffd166" stroke-opacity="0.57" stroke-width="20" points="0,525.0 36,538.9 72,557.9 108,581.1 144,607.6 180,636.1 216,665.2 252,693.6 288,720.0 324,743.1 360,761.9 396,775.5 432,783.2 468,784.8 504,780.1 540,769.4 576,753.1 612,732.0 648,707.1 684,679.6 720,650.6 756,621.7 792,594.1 828,569.0 864,547.8 900,531.2 936,520.2 972,515.3 1008,516.6 1044,524.1 1080,537.4"/>
   <text x="64" y="108" font-family="sans-serif" font-weight="700" font-size="38" fill="#e6ecf8">NIGHT REEL · SOLAR WIND DRIFT</text>
-  <text x="64" y="160" font-family="monospace" font-size="28" fill="#8ea0c6">BEAT #22 · 108.19 BPM · B major</text>
+  <text x="64" y="160" font-family="monospace" font-size="28" fill="#8ea0c6">BEAT #20 · 101.26 BPM · F major</text>
   <circle cx="540" cy="920" r="210" fill="none" stroke="#ffffff" stroke-opacity="0.18" stroke-width="24"/>
-  <line x1="540" y1="920" x2="392.6" y2="827.5" stroke="#ffd166" stroke-width="12" stroke-linecap="round"/>
-  <text x="540" y="1010" text-anchor="middle" font-family="sans-serif" font-weight="700" font-size="64" fill="#e6ecf8">Kp 2.33</text>
+  <line x1="540" y1="920" x2="370.3" y2="881.7" stroke="#ffd166" stroke-width="12" stroke-linecap="round"/>
+  <text x="540" y="1010" text-anchor="middle" font-family="sans-serif" font-weight="700" font-size="64" fill="#e6ecf8">Kp 1.60</text>
   <text x="540" y="1065" text-anchor="middle" font-family="monospace" font-size="30" fill="#8ea0c6">G0 · Konton</text>
-  <polyline fill="none" stroke="#5ef2c0" stroke-width="10" stroke-linecap="round" points="400,1351.6 540,1340 680,1351.6"/>
-  <text x="540" y="1420" text-anchor="middle" font-family="monospace" font-size="28" fill="#8ea0c6">GLYPHWAKE · HAPPY · 117.51 BPM</text>
-  <text x="64" y="1860" font-family="monospace" font-size="24" fill="#8ea0c6">FRAME 1 · 12.201s-27.729s · 1080x1920</text>
+  <polyline fill="none" stroke="#5ef2c0" stroke-width="10" stroke-linecap="round" points="400,1288.4 540,1340 680,1288.4"/>
+  <text x="540" y="1420" text-anchor="middle" font-family="monospace" font-size="28" fill="#8ea0c6">GLYPHWAKE · HAPPY · 107.66 BPM</text>
+  <text x="64" y="1860" font-family="monospace" font-size="24" fill="#8ea0c6">FRAME 1 · 11.851s-27.849s · 1080x1920</text>
 </svg>
