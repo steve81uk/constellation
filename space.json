@@ -1,53 +1,53 @@
 {
   "schema": "yggdrasil.space/1",
-  "made": 1798314277,
+  "made": 1798338518,
   "source": "https://steve81uk.github.io/yggdrasil-observatory/data/feeds.js",
   "kp": {
-    "now": 1.33,
-    "at": "2026-12-26T15:00",
+    "now": 1.67,
+    "at": "2026-12-26T21:00",
     "forecast_max_24h": 3.67,
     "storm": "G0",
     "storm_forecast": "G0",
-    "nowcast": 2.0,
-    "nowcast_at": "2026-12-26T19:30"
+    "nowcast": 1.0,
+    "nowcast_at": "2026-12-27T02:20"
   },
   "wind": {
-    "speed_kms": 406.9,
-    "density_cc": 1.76,
-    "at": "2026-12-26T19:40"
+    "speed_kms": 426.6,
+    "density_cc": 2.02,
+    "at": "2026-12-27T02:20"
   },
   "mag": {
-    "bt_nt": 4.98,
-    "bz_nt": 1.18,
-    "at": "2026-12-26T19:30"
+    "bt_nt": 5.12,
+    "bz_nt": -0.87,
+    "at": "2026-12-27T02:20"
   },
   "xray": {
-    "flux": 4.360663581337576e-07,
-    "class": "B4.4",
-    "at": "2026-12-26T19:39"
+    "flux": 5.743198130403471e-07,
+    "class": "B5.7",
+    "at": "2026-12-27T02:23"
   },
   "aurora": {
-    "max_pct": 28,
+    "max_pct": 17,
     "here_pct": 1,
     "loc": [
       51.4769,
       -0.0005
     ],
-    "at": "2026-12-26T20:41:00Z"
+    "at": "2026-12-27T03:25:00Z"
   },
   "sunspots": {
     "month": "2026-11",
     "number": 67.0
   },
   "quakes": {
-    "count": 361,
+    "count": 358,
     "count_m5": 29,
     "biggest": {
-      "mag": 5.8,
-      "place": "South Sandwich Islands region",
-      "lat": -60.9289,
-      "lon": -23.2279,
-      "depth_km": 10
+      "mag": 5.5,
+      "place": "190 km SSE of Baubau, Indonesia",
+      "lat": -6.9537,
+      "lon": 123.4662,
+      "depth_km": 639.433
     }
   },
   "neo": {
