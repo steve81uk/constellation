@@ -1,47 +1,47 @@
 {
   "schema": "yggdrasil.space/1",
-  "made": 1798338518,
+  "made": 1798362775,
   "source": "https://steve81uk.github.io/yggdrasil-observatory/data/feeds.js",
   "kp": {
-    "now": 1.67,
-    "at": "2026-12-26T21:00",
+    "now": 1.33,
+    "at": "2026-12-27T06:00",
     "forecast_max_24h": 3.67,
     "storm": "G0",
     "storm_forecast": "G0",
-    "nowcast": 1.0,
-    "nowcast_at": "2026-12-27T02:20"
+    "nowcast": 0.0,
+    "nowcast_at": "2026-12-27T09:00"
   },
   "wind": {
-    "speed_kms": 426.6,
-    "density_cc": 2.02,
-    "at": "2026-12-27T02:20"
+    "speed_kms": 408.0,
+    "density_cc": 2.23,
+    "at": "2026-12-27T09:00"
   },
   "mag": {
-    "bt_nt": 5.12,
-    "bz_nt": -0.87,
-    "at": "2026-12-27T02:20"
+    "bt_nt": 6.15,
+    "bz_nt": 1.35,
+    "at": "2026-12-27T09:00"
   },
   "xray": {
-    "flux": 5.743198130403471e-07,
-    "class": "B5.7",
-    "at": "2026-12-27T02:23"
+    "flux": 4.926825454276695e-07,
+    "class": "B4.9",
+    "at": "2026-12-27T09:08"
   },
   "aurora": {
-    "max_pct": 17,
+    "max_pct": 25,
     "here_pct": 1,
     "loc": [
       51.4769,
       -0.0005
     ],
-    "at": "2026-12-27T03:25:00Z"
+    "at": "2026-12-27T10:11:00Z"
   },
   "sunspots": {
     "month": "2026-11",
     "number": 67.0
   },
   "quakes": {
-    "count": 358,
-    "count_m5": 29,
+    "count": 353,
+    "count_m5": 31,
     "biggest": {
       "mag": 5.5,
       "place": "190 km SSE of Baubau, Indonesia",
@@ -51,9 +51,9 @@
     }
   },
   "neo": {
-    "name": "2026 YP",
-    "date": "2026-Dec-27 10:05",
-    "lunar_distances": 1.41,
-    "km_s": 2.32
+    "name": "2026 YP2",
+    "date": "2026-Dec-29 12:20",
+    "lunar_distances": 1.08,
+    "km_s": 14.65
   }
 }

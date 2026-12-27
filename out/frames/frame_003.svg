@@ -1,17 +1,17 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1920" width="1080" height="1920">
   <defs><linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#0d132b"/><stop offset="55%" stop-color="#1d6b68"/><stop offset="100%" stop-color="#050811"/></linearGradient></defs>
   <rect width="1080" height="1920" fill="url(#bg)"/>
-  <polyline fill="none" stroke="#ffd166" stroke-opacity="0.57" stroke-width="38" points="0,377.7 36,350.2 72,321.3 108,292.3 144,264.7 180,239.6 216,218.2 252,201.6 288,190.4 324,185.3 360,186.5 396,193.8 432,207.0 468,225.5 504,248.4 540,274.6 576,302.9 612,332.0 648,360.5 684,387.2 720,410.7 756,430.0 792,444.2 828,452.7 864,454.9 900,450.9 936,440.8 972,425.1 1008,404.5 1044,380.0 1080,352.7"/>
-  <polyline fill="none" stroke="#ffd166" stroke-opacity="0.57" stroke-width="32" points="0,319.5 36,305.5 72,297.2 108,295.1 144,299.3 180,309.5 216,325.3 252,346.0 288,370.7 324,398.0 360,426.9 396,455.9 432,483.7 468,509.0 504,530.6 540,547.6 576,559.1 612,564.5 648,563.8 684,556.8 720,543.9 756,525.8 792,503.2 828,477.1 864,448.9 900,419.9 936,391.2 972,364.4 1008,340.7 1044,321.0 1080,306.5"/>
-  <polyline fill="none" stroke="#ffd166" stroke-opacity="0.57" stroke-width="26" points="0,444.8 36,467.5 72,493.6 108,521.8 144,550.9 180,579.5 216,606.2 252,629.9 288,649.4 324,663.8 360,672.5 396,675.0 432,671.2 468,661.3 504,645.8 540,625.4 576,601.0 612,573.8 648,545.0 684,515.9 720,488.0 756,462.5 792,440.6 828,423.4 864,411.5 900,405.6 936,406.0 972,412.6 1008,425.1 1044,442.9 1080,465.3"/>
-  <polyline fill="none" stroke="#ffd166" stroke-opacity="0.57" stroke-width="20" points="0,728.1 36,749.9 72,767.0 108,778.7 144,784.5 180,783.9 216,777.2 252,764.5 288,746.5 324,724.1 360,698.2 396,670.0 432,640.9 468,612.3 504,585.4 540,561.5 576,541.7 612,526.9 648,517.9 684,515.0 720,518.4 756,527.9 792,543.1 828,563.2 864,587.4 900,614.5 936,643.2 972,672.3 1008,700.3 1044,726.0 1080,748.1"/>
+  <polyline fill="none" stroke="#ffd166" stroke-opacity="0.49" stroke-width="38" points="0,369.0 36,345.6 72,321.1 108,296.5 144,273.0 180,251.7 216,233.5 252,219.4 288,209.9 324,205.6 360,206.6 396,212.8 432,224.1 468,239.8 504,259.2 540,281.4 576,305.5 612,330.2 648,354.4 684,377.1 720,397.0 756,413.5 792,425.5 828,432.7 864,434.6 900,431.2 936,422.6 972,409.3 1008,391.8 1044,371.0 1080,347.8"/>
+  <polyline fill="none" stroke="#ffd166" stroke-opacity="0.49" stroke-width="32" points="0,336.2 36,324.2 72,317.2 108,315.4 144,319.0 180,327.6 216,341.1 252,358.7 288,379.6 324,402.8 360,427.3 396,452.0 432,475.6 468,497.1 504,515.4 540,529.8 576,539.6 612,544.3 648,543.6 684,537.7 720,526.8 756,511.4 792,492.1 828,470.0 864,446.1 900,421.4 936,397.1 972,374.3 1008,354.1 1044,337.5 1080,325.1"/>
+  <polyline fill="none" stroke="#ffd166" stroke-opacity="0.49" stroke-width="26" points="0,459.1 36,478.4 72,500.6 108,524.5 144,549.3 180,573.5 216,596.3 252,616.4 288,632.9 324,645.2 360,652.5 396,654.6 432,651.4 468,643.0 504,629.9 540,612.5 576,591.8 612,568.7 648,544.2 684,519.6 720,495.9 756,474.2 792,455.6 828,440.9 864,430.9 900,425.9 936,426.2 972,431.8 1008,442.4 1044,457.6 1080,476.6"/>
+  <polyline fill="none" stroke="#ffd166" stroke-opacity="0.49" stroke-width="20" points="0,716.3 36,734.8 72,749.4 108,759.3 144,764.2 180,763.8 216,758.0 252,747.3 288,732.0 324,712.9 360,690.9 396,667.0 432,642.3 468,618.0 504,595.1 540,574.8 576,558.0 612,545.5 648,537.8 684,535.3 720,538.2 756,546.3 792,559.2 828,576.3 864,596.8 900,619.8 936,644.2 972,668.9 1008,692.7 1044,714.5 1080,733.3"/>
   <text x="64" y="108" font-family="sans-serif" font-weight="700" font-size="38" fill="#e6ecf8">NIGHT REEL · AURORA CREST</text>
-  <text x="64" y="160" font-family="monospace" font-size="28" fill="#8ea0c6">BEAT #71 · 96.16 BPM · D major</text>
+  <text x="64" y="160" font-family="monospace" font-size="28" fill="#8ea0c6">BEAT #66 · 90.15 BPM · B major</text>
   <circle cx="540" cy="920" r="210" fill="none" stroke="#ffffff" stroke-opacity="0.18" stroke-width="24"/>
-  <line x1="540" y1="920" x2="367.4" y2="897.9" stroke="#ffd166" stroke-width="12" stroke-linecap="round"/>
-  <text x="540" y="1010" text-anchor="middle" font-family="sans-serif" font-weight="700" font-size="64" fill="#e6ecf8">Kp 1.40</text>
-  <text x="540" y="1065" text-anchor="middle" font-family="monospace" font-size="30" fill="#8ea0c6">G0 · Konton</text>
-  <polyline fill="none" stroke="#5ef2c0" stroke-width="10" stroke-linecap="round" points="400,1287.6 540,1340 680,1287.6"/>
-  <text x="540" y="1420" text-anchor="middle" font-family="monospace" font-size="28" fill="#8ea0c6">GLYPHWAKE · HAPPY · 101.76 BPM</text>
-  <text x="64" y="1860" font-family="monospace" font-size="24" fill="#8ea0c6">FRAME 3 · 44.301s-54.285s · 1080x1920</text>
+  <line x1="540" y1="920" x2="371.4" y2="963.0" stroke="#ffd166" stroke-width="12" stroke-linecap="round"/>
+  <text x="540" y="1010" text-anchor="middle" font-family="sans-serif" font-weight="700" font-size="64" fill="#e6ecf8">Kp 0.59</text>
+  <text x="540" y="1065" text-anchor="middle" font-family="monospace" font-size="30" fill="#8ea0c6">G0 · Shizuka</text>
+  <polyline fill="none" stroke="#5ef2c0" stroke-width="10" stroke-linecap="round" points="400,1349.7 540,1340 680,1349.7"/>
+  <text x="540" y="1420" text-anchor="middle" font-family="monospace" font-size="28" fill="#8ea0c6">GLYPHWAKE · HAPPY · 92.51 BPM</text>
+  <text x="64" y="1860" font-family="monospace" font-size="24" fill="#8ea0c6">FRAME 3 · 43.927s-53.91s · 1080x1920</text>
 </svg>
