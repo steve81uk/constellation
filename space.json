@@ -1,6 +1,6 @@
 {
   "schema": "yggdrasil.space/1",
-  "made": 1798408348,
+  "made": 1798415630,
   "source": "https://steve81uk.github.io/yggdrasil-observatory/data/feeds.js",
   "kp": {
     "now": 2.0,
@@ -8,45 +8,45 @@
     "forecast_max_24h": 3.67,
     "storm": "G0",
     "storm_forecast": "G0",
-    "nowcast": 0.33,
-    "nowcast_at": "2026-12-27T21:40"
+    "nowcast": 1.0,
+    "nowcast_at": "2026-12-27T23:50"
   },
   "wind": {
-    "speed_kms": 401.7,
-    "density_cc": 1.52,
-    "at": "2026-12-27T21:40"
+    "speed_kms": 403.1,
+    "density_cc": 1.82,
+    "at": "2026-12-27T23:40"
   },
   "mag": {
-    "bt_nt": 4.91,
-    "bz_nt": -2.21,
-    "at": "2026-12-27T21:40"
+    "bt_nt": 4.63,
+    "bz_nt": 0.77,
+    "at": "2026-12-27T23:40"
   },
   "xray": {
-    "flux": 3.8643432276330714e-07,
-    "class": "B3.9",
-    "at": "2026-12-27T21:48"
+    "flux": 1.0501659062356339e-06,
+    "class": "C1.1",
+    "at": "2026-12-27T23:49"
   },
   "aurora": {
-    "max_pct": 19,
+    "max_pct": 25,
     "here_pct": 1,
     "loc": [
       51.4769,
       -0.0005
     ],
-    "at": "2026-12-27T22:47:00Z"
+    "at": "2026-12-28T00:49:00Z"
   },
   "sunspots": {
     "month": "2026-11",
     "number": 67.0
   },
   "quakes": {
-    "count": 374,
-    "count_m5": 32,
+    "count": 378,
+    "count_m5": 36,
     "biggest": {
       "mag": 5.8,
-      "place": "217 km SE of Lorengau, Papua New Guinea",
-      "lat": -3.4136,
-      "lon": 148.6694,
+      "place": "234 km WSW of Kavieng, Papua New Guinea",
+      "lat": -3.5039,
+      "lon": 148.8987,
       "depth_km": 10
     }
   },

@@ -1,11 +1,11 @@
 {
   "schema": "wolf-engine/scene@0.1",
-  "id": "constellation_1798409491",
-  "title": "Constellation Night Reel (Sky Song (A major, 88.8 BPM))",
+  "id": "constellation_1798418303",
+  "title": "Constellation Night Reel (Sky Song (C major, 91.91 BPM))",
   "duration": 60.0,
   "fps": 30,
   "simHz": 120,
-  "seed": 2911970596,
+  "seed": 950893608,
   "resolution": {
     "width": 1080,
     "height": 1920
@@ -15,7 +15,7 @@
   },
   "audio": {
     "file": "synthesized_from_sky",
-    "bpm": 88.8,
+    "bpm": 91.91,
     "manifest": "out/night_reel.json"
   },
   "entities": [
@@ -23,7 +23,7 @@
       "id": "aurora_sky",
       "kind": "environment",
       "mood": "happy",
-      "kp_smoothed": 0.42
+      "kp_smoothed": 0.89
     },
     {
       "id": "kp_dial",
@@ -34,7 +34,7 @@
       "id": "glyphwake_dragonfly",
       "kind": "companion",
       "stage": 2,
-      "wing_tempo_bpm": 90.48
+      "wing_tempo_bpm": 95.47
     },
     {
       "id": "relic_forge_card",
@@ -54,42 +54,42 @@
       }
     },
     {
-      "t": 0.676,
+      "t": 0.653,
       "name": "downbeat",
       "payload": {
         "bar": 1
       }
     },
     {
-      "t": 3.378,
+      "t": 3.264,
       "name": "downbeat",
       "payload": {
         "bar": 2
       }
     },
     {
-      "t": 6.081,
+      "t": 5.875,
       "name": "downbeat",
       "payload": {
         "bar": 3
       }
     },
     {
-      "t": 8.784,
+      "t": 8.487,
       "name": "downbeat",
       "payload": {
         "bar": 4
       }
     },
     {
-      "t": 11.486,
+      "t": 11.098,
       "name": "downbeat",
       "payload": {
         "bar": 5
       }
     },
     {
-      "t": 12.162,
+      "t": 11.751,
       "name": "section_B",
       "payload": {
         "shot_id": "shot_01",
@@ -99,152 +99,159 @@
       }
     },
     {
-      "t": 14.189,
+      "t": 13.709,
       "name": "downbeat",
       "payload": {
         "bar": 6
       }
     },
     {
-      "t": 16.892,
+      "t": 16.32,
       "name": "downbeat",
       "payload": {
         "bar": 7
       }
     },
     {
-      "t": 19.595,
+      "t": 18.932,
       "name": "downbeat",
       "payload": {
         "bar": 8
       }
     },
     {
-      "t": 22.297,
+      "t": 21.543,
       "name": "downbeat",
       "payload": {
         "bar": 9
       }
     },
     {
-      "t": 25.0,
+      "t": 24.154,
       "name": "downbeat",
       "payload": {
         "bar": 10
       }
     },
     {
-      "t": 27.703,
+      "t": 26.765,
       "name": "downbeat",
       "payload": {
         "bar": 11
       }
     },
     {
-      "t": 27.703,
+      "t": 28.071,
       "name": "section_C",
       "payload": {
         "shot_id": "shot_02",
         "name": "Night Drift",
-        "beat_index": 41,
+        "beat_index": 43,
         "mood": "happy"
       }
     },
     {
-      "t": 30.405,
+      "t": 29.377,
       "name": "downbeat",
       "payload": {
         "bar": 12
       }
     },
     {
-      "t": 33.108,
+      "t": 31.988,
       "name": "downbeat",
       "payload": {
         "bar": 13
       }
     },
     {
-      "t": 35.811,
+      "t": 34.599,
       "name": "downbeat",
       "payload": {
         "bar": 14
       }
     },
     {
-      "t": 38.514,
+      "t": 37.21,
       "name": "downbeat",
       "payload": {
         "bar": 15
       }
     },
     {
-      "t": 41.216,
+      "t": 39.822,
       "name": "downbeat",
       "payload": {
         "bar": 16
       }
     },
     {
-      "t": 43.919,
+      "t": 42.433,
       "name": "downbeat",
       "payload": {
         "bar": 17
       }
     },
     {
-      "t": 43.919,
+      "t": 43.738,
       "name": "section_B",
       "payload": {
         "shot_id": "shot_03",
         "name": "Aurora Crest",
-        "beat_index": 65,
+        "beat_index": 67,
         "mood": "happy"
       }
     },
     {
-      "t": 46.622,
+      "t": 45.044,
       "name": "downbeat",
       "payload": {
         "bar": 18
       }
     },
     {
-      "t": 49.324,
+      "t": 47.655,
       "name": "downbeat",
       "payload": {
         "bar": 19
       }
     },
     {
-      "t": 52.027,
+      "t": 50.267,
       "name": "downbeat",
       "payload": {
         "bar": 20
       }
     },
     {
-      "t": 54.054,
-      "name": "end_card",
-      "payload": {
-        "shot_id": "shot_04",
-        "name": "Punched Card",
-        "beat_index": 80,
-        "mood": "happy"
-      }
-    },
-    {
-      "t": 54.73,
+      "t": 52.878,
       "name": "downbeat",
       "payload": {
         "bar": 21
       }
     },
     {
-      "t": 57.432,
+      "t": 54.183,
+      "name": "end_card",
+      "payload": {
+        "shot_id": "shot_04",
+        "name": "Punched Card",
+        "beat_index": 83,
+        "mood": "happy"
+      }
+    },
+    {
+      "t": 55.489,
       "name": "downbeat",
       "payload": {
         "bar": 22
+      }
+    },
+    {
+      "t": 58.1,
+      "name": "downbeat",
+      "payload": {
+        "bar": 23
       }
     }
   ],
@@ -255,8 +262,8 @@
       "name": "Sky Awakening",
       "type": "scene",
       "t_start": 0.0,
-      "t_end": 12.162,
-      "duration_s": 12.162,
+      "t_end": 11.751,
+      "duration_s": 11.751,
       "beat_index": 0,
       "camera": "aurora_drift_push",
       "frame_svg": "out/frames/frame_000.svg"
@@ -266,9 +273,9 @@
       "section": "B",
       "name": "Solar Wind Drift",
       "type": "scene",
-      "t_start": 12.162,
-      "t_end": 27.703,
-      "duration_s": 15.541,
+      "t_start": 11.751,
+      "t_end": 28.071,
+      "duration_s": 16.32,
       "beat_index": 18,
       "camera": "aurora_drift_push",
       "frame_svg": "out/frames/frame_001.svg"
@@ -278,10 +285,10 @@
       "section": "C",
       "name": "Night Drift",
       "type": "scene",
-      "t_start": 27.703,
-      "t_end": 43.919,
-      "duration_s": 16.216,
-      "beat_index": 41,
+      "t_start": 28.071,
+      "t_end": 43.738,
+      "duration_s": 15.667,
+      "beat_index": 43,
       "camera": "aurora_drift_push",
       "frame_svg": "out/frames/frame_002.svg"
     },
@@ -290,10 +297,10 @@
       "section": "B",
       "name": "Aurora Crest",
       "type": "scene",
-      "t_start": 43.919,
-      "t_end": 54.054,
-      "duration_s": 10.135,
-      "beat_index": 65,
+      "t_start": 43.738,
+      "t_end": 54.183,
+      "duration_s": 10.445,
+      "beat_index": 67,
       "camera": "aurora_drift_push",
       "frame_svg": "out/frames/frame_003.svg"
     },
@@ -302,17 +309,17 @@
       "section": "D",
       "name": "Punched Card",
       "type": "end_card",
-      "t_start": 54.054,
+      "t_start": 54.183,
       "t_end": 60.0,
-      "duration_s": 5.946,
-      "beat_index": 80,
+      "duration_s": 5.817,
+      "beat_index": 83,
       "camera": "end_card_static",
       "frame_svg": "out/frames/frame_004.svg"
     }
   ],
   "provenance": {
     "verified": true,
-    "rmx_sha256": "ad9125249d214da2ae4c5fe2edb61f697f0882c8072a88ac31ee7027022334a0"
+    "rmx_sha256": "38ad7c28e1b234f709a046536d38170755a44ed8a061fd20fc77ed138588a7a9"
   },
   "sidecars": {
     "zombie": false
