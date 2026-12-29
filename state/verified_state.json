@@ -1,29 +1,29 @@
 {
   "schema": "constellation.verified-state/1",
-  "made": 1798525598,
-  "mood": "calm",
+  "made": 1798547002,
+  "mood": "happy",
   "stage": 2,
-  "wing_tempo_bpm": 119.08,
-  "wing_cycles": 1.24,
+  "wing_tempo_bpm": 116.64,
+  "wing_cycles": 1.215,
   "aurora_intensity": 1.0,
   "kp": {
-    "raw": 3.0,
-    "smoothed": 2.99,
+    "raw": 1.67,
+    "smoothed": 2.33,
     "level": "quiet",
     "storm": "G0",
     "forecast_max_24h": 1.67
   },
   "ronin": {
-    "calm_raw": 67.11,
-    "calm_drifted": 75.12,
+    "calm_raw": 74.37,
+    "calm_drifted": 74.9,
     "tier": "Konton"
   },
   "song": {
     "schema": "stemlab.song/1",
-    "title": "Sky Song (B minor, 107.12 BPM)",
-    "bpm": 107.12,
+    "title": "Sky Song (B major, 107.32 BPM)",
+    "bpm": 107.32,
     "tonic": "B",
-    "mode": "minor",
+    "mode": "major",
     "round_trip": {
       "match": true,
       "bpm_delta": 0.0,
@@ -34,8 +34,8 @@
     "schema": "relicforge.card/1",
     "tool": "steve81uk/relic-forge/tools/cowsay-ng/cowsay_ng.py --card --svg",
     "svg_path": "/home/runner/work/constellation/constellation/out/card.svg",
-    "svg_sha256": "ec8f673e38e8fa5ff6f5076a70d2e91ad2ae0d1bfb9c0d4cb1fd0606b892c06b",
-    "punch_text": "CONSTELLATION 2026-12-29 KP 2.99 KONTON 107.1BPM CALM RMX:1b6793419fea"
+    "svg_sha256": "b5a7f21a68ef26b6909f75aa3e58b21445b8f7b8c3077fc99788772ff0729296",
+    "punch_text": "CONSTELLATION 2026-12-29 KP 2.33 KONTON 107.3BPM HAPPY RMX:9de081d23d4c"
   },
   "neon_drifter_url": "https://steve81uk.github.io/neon-drifter/?space=https://steve81uk.github.io/constellation/space.json",
   "provenance": {
@@ -49,28 +49,28 @@
     "proofs": {
       "assembly": {
         "verified": true,
-        "remixed_sha256": "7bba1deca6c1e87297899ec1e09b0e36f557704b1e421b35fa420719dac6c223"
+        "remixed_sha256": "12ed97ea578835adfe5756ac2904839c21fc371f72937890ef35a625c56f5252"
       },
       "algol": {
         "verified": true,
-        "remixed_sha256": "8f6f39b6b919c03d043a7392e886ef6b108890712f26d16cf2a986fde63ce0da"
+        "remixed_sha256": "2a6e73a2eae77e56ad9f30af7292fd50f8348e7918024f13a0218a5903ea6dbf"
       },
       "lisp": {
         "verified": true,
-        "remixed_sha256": "5d84ac71a1b040983e7a9ab953d59bd9a138ac0fa454eb177f3040e7d2210964"
+        "remixed_sha256": "e3c4722187301adb37f8f3781667ae170323a89cce1430f602d91bb56e0b06e8"
       }
     },
-    "rmx_sha256": "1b6793419feaf8f44ad9162653075d73b4cd588dd6d3f26ad61aac7af872363a",
-    "checksum": 3525,
-    "report_line": "CONSTELLATION 299 2 0 1370 3525",
+    "rmx_sha256": "9de081d23d4cb215313c746ee545fb26554049e8aeb7dec2482571d5af44da39",
+    "checksum": 3012,
+    "report_line": "CONSTELLATION 233 2 1 1306 3012",
     "sources_sha256": "84ce07a9ce1d884ae0b2884bc67ba7dcd0f6a0bfb8e9a4c7d9cdb34ab69996cf",
     "reel_identical_two_renders": true,
     "reel_frame_sha256s": [
-      "42b604fd10ad25f171b965d709e08b44b854bf4d190b40a9204badf2020f70d2",
-      "54904dd91701406fe5339d69dae86ad74582bc3768ece532056333dc5085a4c5",
-      "64057697317b4ca462e654174ee52afba99979a5be641e5cecf11c130f4b5bbf",
-      "7c1064d6d698644d1154e6992e23765e8a9b8556542d2eef35d63246d1808d2c",
-      "040ccceb6e3a05d5aa13306e09703eaf1ed6b242ca59bda0a02ca6c2f7c5bb1c"
+      "4b50596d8c11d893c7e8b86cafc14713f16629afe6f98a78f0e4157e5b970159",
+      "8f45ae3a4c24c9a34af7ad8835ae8a8f05f7b13d3f72ce433e0a66225fbc8c02",
+      "6edf3786b61a1cc077cef7d02cb9b5e93c1e410516807e62ef94084851667449",
+      "45733ad4c27a9cd5c9debaac9ee90e12ccd36f84550927e6271b5f4b74f3dc21",
+      "e12e865454fb7ddfb20dc7149809c2454ba1afbabd4b1789bc3e0f7325ae08fc"
     ]
   },
   "sidecars": {
