@@ -1,10 +1,10 @@
 {
-  "t": 1798590941,
-  "raw": 3.67,
-  "kp": 3.66,
+  "t": 1798611998,
+  "raw": 3.33,
+  "kp": 3.5,
   "level": "quiet",
   "since": 1798152560,
-  "ronin_raw": 59.74,
-  "ronin_drifted": 68.73,
+  "ronin_raw": 61.5,
+  "ronin_drifted": 66.66,
   "ronin_tier": "Konton"
 }
