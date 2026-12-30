@@ -1,53 +1,53 @@
 {
   "schema": "yggdrasil.space/1",
-  "made": 1798631566,
+  "made": 1798653183,
   "source": "https://steve81uk.github.io/yggdrasil-observatory/data/feeds.js",
   "kp": {
-    "now": 3.33,
-    "at": "2026-12-30T06:00",
-    "forecast_max_24h": 3.67,
+    "now": 3.0,
+    "at": "2026-12-30T12:00",
+    "forecast_max_24h": 5.33,
     "storm": "G0",
-    "storm_forecast": "G0",
-    "nowcast": 3.67,
-    "nowcast_at": "2026-12-30T11:40"
+    "storm_forecast": "G1",
+    "nowcast": 3.0,
+    "nowcast_at": "2026-12-30T17:40"
   },
   "wind": {
-    "speed_kms": 629.3,
-    "density_cc": 2.28,
-    "at": "2026-12-30T11:40"
+    "speed_kms": 586.3,
+    "density_cc": 2.04,
+    "at": "2026-12-30T17:40"
   },
   "mag": {
-    "bt_nt": 5.49,
-    "bz_nt": -4.58,
-    "at": "2026-12-30T11:40"
+    "bt_nt": 5.14,
+    "bz_nt": 1.19,
+    "at": "2026-12-30T17:40"
   },
   "xray": {
-    "flux": 3.619539938881644e-07,
-    "class": "B3.6",
-    "at": "2026-12-30T11:48"
+    "flux": 6.735273814229004e-07,
+    "class": "B6.7",
+    "at": "2026-12-30T17:48"
   },
   "aurora": {
-    "max_pct": 75,
+    "max_pct": 36,
     "here_pct": 1,
     "loc": [
       51.4769,
       -0.0005
     ],
-    "at": "2026-12-30T12:25:00Z"
+    "at": "2026-12-30T18:32:00Z"
   },
   "sunspots": {
     "month": "2026-11",
     "number": 67.0
   },
   "quakes": {
-    "count": 367,
-    "count_m5": 40,
+    "count": 362,
+    "count_m5": 38,
     "biggest": {
-      "mag": 5.8,
-      "place": "216 km SE of Lorengau, Papua New Guinea",
-      "lat": -3.3242,
-      "lon": 148.7332,
-      "depth_km": 10
+      "mag": 6,
+      "place": "50 km WNW of San Antonio de los Cobres, Argentina",
+      "lat": -23.9806,
+      "lon": -66.7402,
+      "depth_km": 186.875
     }
   },
   "neo": {

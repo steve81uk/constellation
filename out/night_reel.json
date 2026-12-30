@@ -1,6 +1,6 @@
 {
   "schema": "constellation.night-reel/1",
-  "made": 1798633436,
+  "made": 1798654825,
   "resolution": {
     "width": 1080,
     "height": 1920,
@@ -8,11 +8,11 @@
   },
   "clock": {
     "schema": "stemlab.song/1",
-    "title": "Sky Song (F minor, 119.03 BPM)",
-    "bpm": 119.03,
-    "key": "F minor",
+    "title": "Sky Song (E major, 115.16 BPM)",
+    "bpm": 115.16,
+    "key": "E major",
     "duration_s": 60.0,
-    "beat_count": 119
+    "beat_count": 115
   },
   "gates": {
     "relicmix_verified": true,
@@ -31,28 +31,28 @@
     "proofs": {
       "assembly": {
         "verified": true,
-        "remixed_sha256": "9989a9ae2d29bbdc7bca5336f7123ca20ffa344e2d172d37c9dd79c694c6cf19"
+        "remixed_sha256": "01d4eb88e0fd942b3046db7b591ae31d574fd2f379969a21d4a7c10306881189"
       },
       "algol": {
         "verified": true,
-        "remixed_sha256": "28b3fdcfa9205939d9572326a22ce625a7be9fd4042066a22e7575e1b5b4d4c6"
+        "remixed_sha256": "803516abaf003800204b05c10443e690066d228dedc7d9ae379c625f4c18a66f"
       },
       "lisp": {
         "verified": true,
-        "remixed_sha256": "8bc4335f72ec2b245d3079550c07bc431484fde9ecdbb73bcaa17ade1d4ccbc4"
+        "remixed_sha256": "7c3af740b1f8ebbdaf0fece0a877126380e3c1837905eb971f8905627bcb2bd6"
       }
     },
-    "rmx_sha256": "8e938fce7302c9f85bbc5f7be0ac399959475442374f7d1f959db2c60f881f67",
-    "checksum": 4188,
-    "report_line": "CONSTELLATION 367 2 0 1557 4188",
+    "rmx_sha256": "56baa30e652e99e739bee91e52a2365066ed8f04d853e69499934c779bcaa0ef",
+    "checksum": 3886,
+    "report_line": "CONSTELLATION 334 2 0 1486 3886",
     "sources_sha256": "84ce07a9ce1d884ae0b2884bc67ba7dcd0f6a0bfb8e9a4c7d9cdb34ab69996cf",
     "reel_identical_two_renders": true,
     "reel_frame_sha256s": [
-      "bb735a5ee11c436a055f713e9a13e6931537fa0baec589b49951149c94a75740",
-      "1b4d4657b536760526a784e9fe0e59d13d2d3875cbdd58da1daff574ad5a4440",
-      "6956a7ae48f8bb01c31ae7d53833990450204338af8eb6d738bdf8adbae69ad1",
-      "1e2a5b07bb62bef71ff50797b1fd26a5db42264828753778dffc1c50a1418851",
-      "718d968d2489153689b0ec65a83419fb8141b41d1a3c94373ad79c410eb1d878"
+      "4274b0ddbb9f06c6a89aaacfa98b43758367c0d94cec86508be76608c0f3b70a",
+      "3fdb7180d31161308dac61b0008f41051c8badd3b4c08c44ce7e9516772dc0a4",
+      "b19f2723fb752902c5c1b94981a963a60fdadaf01204b006d95666f4ce3e0a3b",
+      "17bf7df5bebd25ebc6cbbc3455db2a4dd9330d20eca4ffcac33dce259babc5cc",
+      "255fa37bbd01905afd3520dbebae49ccf2bd02618c9dce22087783e18a0bbb3f"
     ]
   },
   "sidecars": {
@@ -65,31 +65,31 @@
       "section": "A",
       "name": "Sky Awakening",
       "t_start": 0.0,
-      "t_end": 12.098,
-      "duration_s": 12.098,
+      "t_end": 11.983,
+      "duration_s": 11.983,
       "beat_index": 0,
-      "energy": 0.544,
+      "energy": 0.517,
       "width": 1080,
       "height": 1920,
       "layers": {
         "aurora": {
-          "kp": 3.67,
-          "kp_smoothed": 3.67,
+          "kp": 3.0,
+          "kp_smoothed": 3.34,
           "intensity": 1.0,
           "palette": "calm",
           "curtain_speed": 1.8
         },
         "kp_dial": {
-          "value": 3.67,
-          "smoothed": 3.67,
+          "value": 3.0,
+          "smoothed": 3.34,
           "storm_scale": "G0",
           "ronin_tier": "Konton",
-          "needle_deg": -22.1
+          "needle_deg": -30.9
         },
         "dragonfly_wing_phase": {
           "mood": "calm",
           "stage": 2,
-          "wing_tempo_bpm": 133.71,
+          "wing_tempo_bpm": 128.52,
           "phase_rad": 0.0
         }
       }
@@ -99,33 +99,33 @@
       "type": "scene",
       "section": "B",
       "name": "Solar Wind Drift",
-      "t_start": 12.098,
-      "t_end": 28.228,
-      "duration_s": 16.13,
-      "beat_index": 24,
-      "energy": 0.744,
+      "t_start": 11.983,
+      "t_end": 28.135,
+      "duration_s": 16.152,
+      "beat_index": 23,
+      "energy": 0.717,
       "width": 1080,
       "height": 1920,
       "layers": {
         "aurora": {
-          "kp": 3.67,
-          "kp_smoothed": 3.67,
+          "kp": 3.0,
+          "kp_smoothed": 3.34,
           "intensity": 1.0,
           "palette": "calm",
           "curtain_speed": 1.8
         },
         "kp_dial": {
-          "value": 3.67,
-          "smoothed": 3.67,
+          "value": 3.0,
+          "smoothed": 3.34,
           "storm_scale": "G0",
           "ronin_tier": "Konton",
-          "needle_deg": -22.1
+          "needle_deg": -30.9
         },
         "dragonfly_wing_phase": {
           "mood": "calm",
           "stage": 2,
-          "wing_tempo_bpm": 133.71,
-          "phase_rad": 0.0
+          "wing_tempo_bpm": 128.52,
+          "phase_rad": 4.7124
         }
       }
     },
@@ -134,33 +134,33 @@
       "type": "scene",
       "section": "C",
       "name": "Night Drift",
-      "t_start": 28.228,
-      "t_end": 43.854,
-      "duration_s": 15.626,
-      "beat_index": 56,
-      "energy": 0.857,
+      "t_start": 28.135,
+      "t_end": 43.765,
+      "duration_s": 15.63,
+      "beat_index": 54,
+      "energy": 0.834,
       "width": 1080,
       "height": 1920,
       "layers": {
         "aurora": {
-          "kp": 3.67,
-          "kp_smoothed": 3.67,
+          "kp": 3.0,
+          "kp_smoothed": 3.34,
           "intensity": 1.0,
           "palette": "calm",
           "curtain_speed": 1.8
         },
         "kp_dial": {
-          "value": 3.67,
-          "smoothed": 3.67,
+          "value": 3.0,
+          "smoothed": 3.34,
           "storm_scale": "G0",
           "ronin_tier": "Konton",
-          "needle_deg": -22.1
+          "needle_deg": -30.9
         },
         "dragonfly_wing_phase": {
           "mood": "calm",
           "stage": 2,
-          "wing_tempo_bpm": 133.71,
-          "phase_rad": 0.0
+          "wing_tempo_bpm": 128.52,
+          "phase_rad": 3.1416
         }
       }
     },
@@ -169,33 +169,33 @@
       "type": "scene",
       "section": "B",
       "name": "Aurora Crest",
-      "t_start": 43.854,
-      "t_end": 53.936,
-      "duration_s": 10.082,
-      "beat_index": 87,
-      "energy": 0.794,
+      "t_start": 43.765,
+      "t_end": 54.185,
+      "duration_s": 10.42,
+      "beat_index": 84,
+      "energy": 0.767,
       "width": 1080,
       "height": 1920,
       "layers": {
         "aurora": {
-          "kp": 3.67,
-          "kp_smoothed": 3.67,
+          "kp": 3.0,
+          "kp_smoothed": 3.34,
           "intensity": 1.0,
           "palette": "calm",
           "curtain_speed": 1.8
         },
         "kp_dial": {
-          "value": 3.67,
-          "smoothed": 3.67,
+          "value": 3.0,
+          "smoothed": 3.34,
           "storm_scale": "G0",
           "ronin_tier": "Konton",
-          "needle_deg": -22.1
+          "needle_deg": -30.9
         },
         "dragonfly_wing_phase": {
           "mood": "calm",
           "stage": 2,
-          "wing_tempo_bpm": 133.71,
-          "phase_rad": 4.7124
+          "wing_tempo_bpm": 128.52,
+          "phase_rad": 0.0
         }
       }
     },
@@ -204,50 +204,50 @@
       "type": "end_card",
       "section": "D",
       "name": "Punched Card",
-      "t_start": 53.936,
+      "t_start": 54.185,
       "t_end": 60.0,
-      "duration_s": 6.064,
-      "beat_index": 107,
+      "duration_s": 5.815,
+      "beat_index": 104,
       "width": 1080,
       "height": 1920,
       "card": {
         "source": "steve81uk/relic-forge/tools/cowsay-ng/cowsay_ng.py --card --svg",
         "svg": "out/card.svg",
-        "svg_sha256": "9d02e37a0a40ff7f7ec95ac65130a72f1468f7361c8e90534e7a0cdd1aed35c6",
-        "punch_text": "CONSTELLATION 2026-12-30 KP 3.67 KONTON 119.0BPM CALM RMX:8e938fce7302"
+        "svg_sha256": "a8d26042b993a876a0a3be7cad664b15f5a61cab84329924eaf4cd2ff2144ec4",
+        "punch_text": "CONSTELLATION 2026-12-30 KP 3.34 KONTON 115.2BPM CALM RMX:56baa30e652e"
       },
-      "provenance_sha256": "8e938fce7302c9f85bbc5f7be0ac399959475442374f7d1f959db2c60f881f67"
+      "provenance_sha256": "56baa30e652e99e739bee91e52a2365066ed8f04d853e69499934c779bcaa0ef"
     }
   ],
   "rendered_frames": [
     {
       "index": 0,
       "path": "out/frames/frame_000.svg",
-      "sha256": "bb735a5ee11c436a055f713e9a13e6931537fa0baec589b49951149c94a75740",
+      "sha256": "4274b0ddbb9f06c6a89aaacfa98b43758367c0d94cec86508be76608c0f3b70a",
       "bytes": 3066
     },
     {
       "index": 1,
       "path": "out/frames/frame_001.svg",
-      "sha256": "1b4d4657b536760526a784e9fe0e59d13d2d3875cbdd58da1daff574ad5a4440",
+      "sha256": "3fdb7180d31161308dac61b0008f41051c8badd3b4c08c44ce7e9516772dc0a4",
       "bytes": 3073
     },
     {
       "index": 2,
       "path": "out/frames/frame_002.svg",
-      "sha256": "6956a7ae48f8bb01c31ae7d53833990450204338af8eb6d738bdf8adbae69ad1",
+      "sha256": "b19f2723fb752902c5c1b94981a963a60fdadaf01204b006d95666f4ce3e0a3b",
       "bytes": 3068
     },
     {
       "index": 3,
       "path": "out/frames/frame_003.svg",
-      "sha256": "1e2a5b07bb62bef71ff50797b1fd26a5db42264828753778dffc1c50a1418851",
+      "sha256": "17bf7df5bebd25ebc6cbbc3455db2a4dd9330d20eca4ffcac33dce259babc5cc",
       "bytes": 3069
     },
     {
       "index": 4,
       "path": "out/frames/frame_004.svg",
-      "sha256": "718d968d2489153689b0ec65a83419fb8141b41d1a3c94373ad79c410eb1d878",
+      "sha256": "255fa37bbd01905afd3520dbebae49ccf2bd02618c9dce22087783e18a0bbb3f",
       "bytes": 1216
     }
   ]
