@@ -1,47 +1,47 @@
 {
   "schema": "yggdrasil.space/1",
-  "made": 1798566781,
+  "made": 1798588374,
   "source": "https://steve81uk.github.io/yggdrasil-observatory/data/feeds.js",
   "kp": {
-    "now": 2.33,
-    "at": "2026-12-29T12:00",
-    "forecast_max_24h": 3.0,
+    "now": 3.0,
+    "at": "2026-12-29T18:00",
+    "forecast_max_24h": 4.67,
     "storm": "G0",
     "storm_forecast": "G0",
-    "nowcast": 3.0,
-    "nowcast_at": "2026-12-29T17:40"
+    "nowcast": 3.67,
+    "nowcast_at": "2026-12-29T23:40"
   },
   "wind": {
-    "speed_kms": 603.1,
-    "density_cc": 2.24,
-    "at": "2026-12-29T17:40"
+    "speed_kms": 621.3,
+    "density_cc": 1.67,
+    "at": "2026-12-29T23:40"
   },
   "mag": {
-    "bt_nt": 6.3,
-    "bz_nt": 5.04,
-    "at": "2026-12-29T17:40"
+    "bt_nt": 6.62,
+    "bz_nt": -1.75,
+    "at": "2026-12-29T23:40"
   },
   "xray": {
-    "flux": 6.177260161166487e-07,
-    "class": "B6.2",
-    "at": "2026-12-29T17:48"
+    "flux": 6.421809644052701e-07,
+    "class": "B6.4",
+    "at": "2026-12-29T23:28"
   },
   "aurora": {
-    "max_pct": 26,
+    "max_pct": 57,
     "here_pct": 1,
     "loc": [
       51.4769,
       -0.0005
     ],
-    "at": "2026-12-29T18:31:00Z"
+    "at": "2026-12-30T00:29:00Z"
   },
   "sunspots": {
     "month": "2026-11",
     "number": 67.0
   },
   "quakes": {
-    "count": 363,
-    "count_m5": 38,
+    "count": 367,
+    "count_m5": 37,
     "biggest": {
       "mag": 5.8,
       "place": "216 km SE of Lorengau, Papua New Guinea",
