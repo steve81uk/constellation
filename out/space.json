@@ -1,53 +1,53 @@
 {
   "schema": "yggdrasil.space/1",
-  "made": 1798674737,
+  "made": 1798696360,
   "source": "https://steve81uk.github.io/yggdrasil-observatory/data/feeds.js",
   "kp": {
     "now": 3.33,
-    "at": "2026-12-30T18:00",
-    "forecast_max_24h": 5.33,
+    "at": "2026-12-31T00:00",
+    "forecast_max_24h": 4.67,
     "storm": "G0",
-    "storm_forecast": "G1",
-    "nowcast": 2.33,
-    "nowcast_at": "2026-12-30T23:40"
+    "storm_forecast": "G0",
+    "nowcast": 3.33,
+    "nowcast_at": "2026-12-31T05:40"
   },
   "wind": {
-    "speed_kms": 566.5,
-    "density_cc": 2.95,
-    "at": "2026-12-30T23:40"
+    "speed_kms": 512.1,
+    "density_cc": 1.88,
+    "at": "2026-12-31T05:40"
   },
   "mag": {
-    "bt_nt": 6.25,
-    "bz_nt": -1.01,
-    "at": "2026-12-30T23:40"
+    "bt_nt": 6.1,
+    "bz_nt": 4.21,
+    "at": "2026-12-31T05:40"
   },
   "xray": {
-    "flux": 6.251503918974777e-07,
-    "class": "B6.3",
-    "at": "2026-12-30T23:47"
+    "flux": 6.932588121344452e-07,
+    "class": "B6.9",
+    "at": "2026-12-31T05:47"
   },
   "aurora": {
-    "max_pct": 39,
+    "max_pct": 25,
     "here_pct": 1,
     "loc": [
       51.4769,
       -0.0005
     ],
-    "at": "2026-12-31T00:34:00Z"
+    "at": "2026-12-31T06:37:00Z"
   },
   "sunspots": {
     "month": "2026-11",
     "number": 67.0
   },
   "quakes": {
-    "count": 399,
+    "count": 391,
     "count_m5": 38,
     "biggest": {
       "mag": 6,
-      "place": "50 km WNW of San Antonio de los Cobres, Argentina",
-      "lat": -23.9806,
-      "lon": -66.7402,
-      "depth_km": 186.875
+      "place": "144 km S of Boyolangu, Indonesia",
+      "lat": -9.4194,
+      "lon": 111.8264,
+      "depth_km": 67
     }
   },
   "neo": {
