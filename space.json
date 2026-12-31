@@ -1,47 +1,47 @@
 {
   "schema": "yggdrasil.space/1",
-  "made": 1798696360,
+  "made": 1798717938,
   "source": "https://steve81uk.github.io/yggdrasil-observatory/data/feeds.js",
   "kp": {
-    "now": 3.33,
-    "at": "2026-12-31T00:00",
-    "forecast_max_24h": 4.67,
+    "now": 2.33,
+    "at": "2026-12-31T06:00",
+    "forecast_max_24h": 5.0,
     "storm": "G0",
-    "storm_forecast": "G0",
+    "storm_forecast": "G1",
     "nowcast": 3.33,
-    "nowcast_at": "2026-12-31T05:40"
+    "nowcast_at": "2026-12-31T11:40"
   },
   "wind": {
-    "speed_kms": 512.1,
-    "density_cc": 1.88,
-    "at": "2026-12-31T05:40"
+    "speed_kms": 615.3,
+    "density_cc": 1.61,
+    "at": "2026-12-31T11:41"
   },
   "mag": {
-    "bt_nt": 6.1,
-    "bz_nt": 4.21,
-    "at": "2026-12-31T05:40"
+    "bt_nt": 6.14,
+    "bz_nt": -2.22,
+    "at": "2026-12-31T11:40"
   },
   "xray": {
-    "flux": 6.932588121344452e-07,
-    "class": "B6.9",
-    "at": "2026-12-31T05:47"
+    "flux": 7.295188879652414e-07,
+    "class": "B7.3",
+    "at": "2026-12-31T11:47"
   },
   "aurora": {
-    "max_pct": 25,
+    "max_pct": 51,
     "here_pct": 1,
     "loc": [
       51.4769,
       -0.0005
     ],
-    "at": "2026-12-31T06:37:00Z"
+    "at": "2026-12-31T12:25:00Z"
   },
   "sunspots": {
     "month": "2026-11",
     "number": 67.0
   },
   "quakes": {
-    "count": 391,
-    "count_m5": 38,
+    "count": 399,
+    "count_m5": 37,
     "biggest": {
       "mag": 6,
       "place": "144 km S of Boyolangu, Indonesia",
@@ -51,9 +51,9 @@
     }
   },
   "neo": {
-    "name": "2026 YA3",
-    "date": "2026-Dec-30 07:07",
-    "lunar_distances": 1.76,
-    "km_s": 9.65
+    "name": "2026 XP5",
+    "date": "2027-Jan-03 15:39",
+    "lunar_distances": 2.19,
+    "km_s": 7.22
   }
 }
