@@ -1,47 +1,47 @@
 {
   "schema": "yggdrasil.space/1",
-  "made": 1798869138,
+  "made": 1798890757,
   "source": "https://steve81uk.github.io/yggdrasil-observatory/data/feeds.js",
   "kp": {
-    "now": 3.33,
-    "at": "2027-01-02T00:00",
+    "now": 2.0,
+    "at": "2027-01-02T06:00",
     "forecast_max_24h": 3.67,
     "storm": "G0",
     "storm_forecast": "G0",
     "nowcast": 1.67,
-    "nowcast_at": "2027-01-02T05:40"
+    "nowcast_at": "2027-01-02T11:40"
   },
   "wind": {
-    "speed_kms": 515.3,
-    "density_cc": 1.23,
-    "at": "2027-01-02T05:40"
+    "speed_kms": 518.1,
+    "density_cc": 1.43,
+    "at": "2027-01-02T11:40"
   },
   "mag": {
-    "bt_nt": 4.63,
-    "bz_nt": -0.26,
-    "at": "2027-01-02T05:40"
+    "bt_nt": 5.03,
+    "bz_nt": -1.57,
+    "at": "2027-01-02T11:40"
   },
   "xray": {
-    "flux": 1.0276806960973772e-06,
-    "class": "C1.0",
-    "at": "2027-01-02T05:47"
+    "flux": 8.67079506861046e-07,
+    "class": "B8.7",
+    "at": "2027-01-02T11:47"
   },
   "aurora": {
-    "max_pct": 35,
+    "max_pct": 20,
     "here_pct": 1,
     "loc": [
       51.4769,
       -0.0005
     ],
-    "at": "2027-01-02T06:32:00Z"
+    "at": "2027-01-02T12:37:00Z"
   },
   "sunspots": {
-    "month": "2026-11",
-    "number": 67.0
+    "month": "2026-12",
+    "number": 51.9
   },
   "quakes": {
-    "count": 355,
-    "count_m5": 34,
+    "count": 354,
+    "count_m5": 33,
     "biggest": {
       "mag": 6,
       "place": "144 km S of Boyolangu, Indonesia",
